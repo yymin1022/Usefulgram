@@ -44,7 +44,7 @@ import com.yong.usefulgram.helpers.remote.ConfigHelper;
 
 public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
 
-    private final List<ConfigHelper.News> newsList = new ArrayList<>();
+
 
     private final int generalRow = rowId++;
     private final int appearanceRow = rowId++;
@@ -53,13 +53,8 @@ public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
     private final int experimentRow = rowId++;
     private final int accessibilityRow = rowId++;
 
-    private final int channelRow = rowId++;
     private final int websiteRow = rowId++;
     private final int sourceCodeRow = rowId++;
-    private final int translationRow = rowId++;
-    private final int donateRow = rowId++;
-
-    private final int sponsorRow = 100;
 
     private final ArrayList<SearchResult> searchArray = createSearchArray();
     private final ArrayList<CharSequence> resultNames = new ArrayList<>();
@@ -170,22 +165,9 @@ public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
         }
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asButton(channelRow, R.drawable.msg_channel, LocaleController.getString(R.string.OfficialChannel), "@" + LocaleController.getString(R.string.OfficialChannelUsername)).slug("channel"));
         items.add(UItem.asButton(websiteRow, R.drawable.msg_language, LocaleController.getString(R.string.OfficialSite), "nekogram.app").slug("website"));
         items.add(UItem.asButton(sourceCodeRow, R.drawable.msg_link, LocaleController.getString(R.string.ViewSourceCode), "GitHub").slug("sourceCode"));
-        items.add(UItem.asButtonSubtext(translationRow, R.drawable.msg_translate, LocaleController.getString(R.string.Translation), LocaleController.getString(R.string.TranslationAbout)).slug("translation"));
-        items.add(UItem.asButtonSubtext(donateRow, R.drawable.msg_input_like, LocaleController.getString(R.string.Donate), LocaleController.getString(R.string.DonateAbout)).slug("donate"));
         items.add(UItem.asShadow(null));
-
-        newsList.clear();
-        newsList.addAll(ConfigHelper.getNewsForSettings());
-        if (!newsList.isEmpty()) {
-            var newsId = 0;
-            for (var news : newsList) {
-                items.add(TextDetailSettingsCellFactory.of(sponsorRow + newsId++, news.title, news.summary));
-            }
-            items.add(UItem.asShadow(null));
-        }
     }
 
     @Override
@@ -209,41 +191,14 @@ public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
             presentFragment(new UsefulExperimentalSettingsActivity());
         } else if (id == accessibilityRow) {
             presentFragment(new AccessibilitySettingsActivity());
-        } else if (id == channelRow) {
-            getMessagesController().openByUserName(LocaleController.getString(R.string.OfficialChannelUsername), this, 1);
-        } else if (id == donateRow) {
-            presentFragment(new UsefulDonateActivity());
-        } else if (id == translationRow) {
-            Browser.openUrl(getParentActivity(), "https://neko.crowdin.com/nekogram");
         } else if (id == websiteRow) {
             Browser.openUrl(getParentActivity(), "https://nekogram.app");
         } else if (id == sourceCodeRow) {
             Browser.openUrl(getParentActivity(), "https://github.com/Nekogram/Nekogram");
-        } else if (id >= sponsorRow) {
-            var news = newsList.get(id - sponsorRow);
-            Browser.openUrl(getParentActivity(), news.url);
         }
     }
 
-    @Override
-    protected boolean onItemLongClick(UItem item, View view, int position, float x, float y) {
-        var id = item.id;
-        if (id >= sponsorRow) {
-            var news = newsList.get(id - sponsorRow);
-            if (news.id != null) {
-                ItemOptions.makeOptions(this, view)
-                        .setScrimViewBackground(listView.getClipBackground(view))
-                        .add(R.drawable.msg_cancel, LocaleController.getString(R.string.Hide), () -> {
-                            ConfigHelper.removeNews(news.id);
-                            listView.adapter.update(true);
-                        })
-                        .setMinWidth(190)
-                        .show();
-                return true;
-            }
-        }
-        return super.onItemLongClick(item, view, position, x, y);
-    }
+
 
     @Override
     protected String getActionBarTitle() {
@@ -306,11 +261,8 @@ public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
             fragment.scrollToRow("useSystemEmoji", null);
         }));
 
-        searchResultList.add(new SearchResult(20000, LocaleController.getString(R.string.OfficialChannel), "@" + LocaleController.getString(R.string.OfficialChannelUsername), R.drawable.msg2_help, () -> getMessagesController().openByUserName(LocaleController.getString(R.string.OfficialChannelUsername), this, 1)));
         searchResultList.add(new SearchResult(20001, LocaleController.getString(R.string.OfficialSite), "nekogram.app", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://nekogram.app")));
         searchResultList.add(new SearchResult(20002, LocaleController.getString(R.string.ViewSourceCode), "GitHub", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://github.com/Nekogram/Nekogram")));
-        searchResultList.add(new SearchResult(20003, LocaleController.getString(R.string.Translation), LocaleController.getString(R.string.TranslationAbout), R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://neko.crowdin.com/nekogram")));
-        searchResultList.add(new SearchResult(20004, LocaleController.getString(R.string.Donate), LocaleController.getString(R.string.DonateAbout), R.drawable.msg2_help, () -> presentFragment(new UsefulDonateActivity())));
 
         return searchResultList;
     }
