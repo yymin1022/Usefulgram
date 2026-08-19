@@ -8,6 +8,7 @@ plugins {
     id 'org.telegram.build-plugin'
     id 'com.yong.usefulgram.tl-readers'
     id 'idea'
+    id 'com.google.android.libraries.mapsplatform.secrets-gradle-plugin'
 }
 
 tlReaders {
