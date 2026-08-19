@@ -44,7 +44,7 @@ import com.yong.usefulgram.helpers.EntitiesHelper;
 import com.yong.usefulgram.helpers.VoiceEnhancementsHelper;
 import com.yong.usefulgram.helpers.WhisperHelper;
 
-public class NekoChatSettingsActivity extends BaseNekoSettingsActivity {
+public class NekoChatSettingsActivity extends BaseUsefulSettingsActivity {
 
     private final int stickerSizeRow = rowId++;
     private final int stickerPreviewRow = rowId++;

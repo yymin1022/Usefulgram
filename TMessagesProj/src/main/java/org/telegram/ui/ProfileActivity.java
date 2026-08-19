@@ -366,7 +366,7 @@ import com.yong.usefulgram.NekoConfig;
 import com.yong.usefulgram.SimpleTextViewSwitcher;
 import com.yong.usefulgram.helpers.PopupHelper;
 import com.yong.usefulgram.helpers.remote.ConfigHelper;
-import com.yong.usefulgram.settings.NekoSettingsActivity;
+import com.yong.usefulgram.settings.UsefulSettingsActivity;
 import com.yong.usefulgram.translator.Translator;
 
 import me.vkryl.android.animator.FactorAnimator;

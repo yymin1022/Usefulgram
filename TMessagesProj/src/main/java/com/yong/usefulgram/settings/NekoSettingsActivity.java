@@ -42,7 +42,7 @@ import com.yong.usefulgram.helpers.CloudSettingsHelper;
 import com.yong.usefulgram.helpers.PasscodeHelper;
 import com.yong.usefulgram.helpers.remote.ConfigHelper;
 
-public class NekoSettingsActivity extends BaseNekoSettingsActivity {
+public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
 
     private final List<ConfigHelper.News> newsList = new ArrayList<>();
 
@@ -100,7 +100,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         titleView.setGravity(Gravity.CENTER);
         titleView.setSingleLine();
         titleView.setEllipsize(TextUtils.TruncateAt.END);
-        titleView.setText(LocaleController.getString(R.string.Nekogram));
+        titleView.setText(LocaleController.getString(R.string.Usefulgram));
         ThemeBind.textColor(titleView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
         topView.addView(titleView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 0, 138.333f - 12, 0, 0));
 
@@ -162,7 +162,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         items.add(UItem.asButton(appearanceRow, R.drawable.msg_theme, LocaleController.getString(R.string.ChangeChannelNameColor2)).slug("appearance"));
         items.add(UItem.asButton(chatRow, R.drawable.msg_discussion, LocaleController.getString(R.string.Chat)).slug("chat"));
         if (!PasscodeHelper.isSettingsHidden()) {
-            items.add(UItem.asButton(passcodeRow, R.drawable.msg_secret, LocaleController.getString(R.string.PasscodeNeko)).slug("passcode"));
+            items.add(UItem.asButton(passcodeRow, R.drawable.msg_secret, LocaleController.getString(R.string.PasscodeUseful)).slug("passcode"));
         }
         items.add(UItem.asButton(experimentRow, R.drawable.msg_fave, LocaleController.getString(R.string.NotificationsOther)).slug("experiment"));
         if (BuildConfig.DEBUG || AndroidUtilities.isAccessibilityTouchExplorationEnabled()) {
@@ -247,7 +247,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
 
     @Override
     protected String getActionBarTitle() {
-        return LocaleController.getString(R.string.NekoSettings);
+        return LocaleController.getString(R.string.UsefulSettings);
     }
 
     @Override
@@ -255,7 +255,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         return "";
     }
 
-    private static BaseNekoSettingsActivity createFragment(int icon) {
+    private static BaseUsefulSettingsActivity createFragment(int icon) {
         if (icon == R.drawable.msg_media) {
             return new NekoGeneralSettingsActivity();
         } else if (icon == R.drawable.msg_theme) {
@@ -265,7 +265,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         } else if (icon == R.drawable.msg_fave) {
             return new NekoExperimentalSettingsActivity();
         }
-        return new NekoSettingsActivity();
+        return new UsefulSettingsActivity();
     }
 
     private ArrayList<SearchResult> createSearchArray() {

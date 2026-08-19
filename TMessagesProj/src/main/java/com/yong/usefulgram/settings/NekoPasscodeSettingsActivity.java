@@ -38,7 +38,7 @@ import java.util.Locale;
 
 import com.yong.usefulgram.helpers.PasscodeHelper;
 
-public class NekoPasscodeSettingsActivity extends BaseNekoSettingsActivity {
+public class NekoPasscodeSettingsActivity extends BaseUsefulSettingsActivity {
     private boolean passcodeSet;
 
     private final int showInSettingsRow = rowId++;
@@ -199,7 +199,7 @@ public class NekoPasscodeSettingsActivity extends BaseNekoSettingsActivity {
 
     @Override
     protected String getActionBarTitle() {
-        return LocaleController.getString(R.string.PasscodeNeko);
+        return LocaleController.getString(R.string.PasscodeUseful);
     }
 
     @Override

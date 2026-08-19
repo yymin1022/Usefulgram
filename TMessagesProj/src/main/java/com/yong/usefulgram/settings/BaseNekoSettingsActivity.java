@@ -42,7 +42,7 @@ import java.util.function.IntConsumer;
 
 import com.yong.usefulgram.helpers.PopupHelper;
 
-public abstract class BaseNekoSettingsActivity extends BaseFragment {
+public abstract class BaseUsefulSettingsActivity extends BaseFragment {
 
     protected static final Object PARTIAL = new Object();
 
@@ -93,7 +93,7 @@ public abstract class BaseNekoSettingsActivity extends BaseFragment {
 
             @Override
             public Integer getSelectorColor(int position) {
-                return BaseNekoSettingsActivity.this.getSelectorColor(position);
+                return BaseUsefulSettingsActivity.this.getSelectorColor(position);
             }
         };
         listView.setCaptureSectionsDecoratorAllowed(true);

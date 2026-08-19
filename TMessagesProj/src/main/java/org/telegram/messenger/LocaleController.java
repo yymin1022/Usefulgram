@@ -4805,9 +4805,9 @@ public class LocaleController {
     @Nullable
     private String getStringV2(String key, @StringRes int stringRes, String fallback) {
         if (R.string.AppName == stringRes) {
-            return getStringV2("Nekogram", R.string.Nekogram, null);
+            return getStringV2("Usefulgram", R.string.Usefulgram, null);
         } else if (R.string.AppNameBeta == stringRes) {
-            return getStringV2("NekogramBeta", R.string.NekogramBeta, null);
+            return getStringV2("UsefulgramBeta", R.string.UsefulgramBeta, null);
         }
         final Context context = ApplicationLoader.applicationContext;
         String value;

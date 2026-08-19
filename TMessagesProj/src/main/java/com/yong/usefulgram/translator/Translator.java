@@ -229,7 +229,7 @@ public class Translator {
     public static void showTranslatorTypeSelector(BaseFragment fragment, View view, Runnable callback) {
         ArrayList<String> arrayList = new ArrayList<>();
         ArrayList<Integer> types = new ArrayList<>();
-        arrayList.add(LocaleController.getString(R.string.TranslatorTypeNeko));
+        arrayList.add(LocaleController.getString(R.string.TranslatorTypeUseful));
         types.add(NekoConfig.TRANS_TYPE_NEKO);
         arrayList.add(LocaleController.getString(R.string.TranslatorTypeTG));
         types.add(NekoConfig.TRANS_TYPE_TG);

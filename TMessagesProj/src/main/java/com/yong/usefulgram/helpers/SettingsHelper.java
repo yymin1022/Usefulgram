@@ -14,7 +14,7 @@ import org.telegram.ui.LaunchActivity;
 import java.util.Locale;
 import java.util.function.Consumer;
 
-import com.yong.usefulgram.settings.BaseNekoSettingsActivity;
+import com.yong.usefulgram.settings.BaseUsefulSettingsActivity;
 import com.yong.usefulgram.settings.NekoAppearanceSettingsActivity;
 import com.yong.usefulgram.settings.NekoChatSettingsActivity;
 import com.yong.usefulgram.settings.NekoDonateActivity;
@@ -22,7 +22,7 @@ import com.yong.usefulgram.settings.NekoEmojiSettingsActivity;
 import com.yong.usefulgram.settings.NekoExperimentalSettingsActivity;
 import com.yong.usefulgram.settings.NekoGeneralSettingsActivity;
 import com.yong.usefulgram.settings.NekoPasscodeSettingsActivity;
-import com.yong.usefulgram.settings.NekoSettingsActivity;
+import com.yong.usefulgram.settings.UsefulSettingsActivity;
 
 public class SettingsHelper {
 
@@ -36,9 +36,9 @@ public class SettingsHelper {
             unknown.run();
             return;
         }
-        BaseNekoSettingsActivity fragment;
+        BaseUsefulSettingsActivity fragment;
         if (segments.size() == 1) {
-            fragment = new NekoSettingsActivity();
+            fragment = new UsefulSettingsActivity();
         } else {
             var segment = segments.get(1);
             if (PasscodeHelper.getSettingsKey().equals(segment)) {

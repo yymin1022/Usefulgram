@@ -44,7 +44,7 @@ import java.util.ArrayList;
 import com.yong.usefulgram.NekoConfig;
 import com.yong.usefulgram.helpers.EmojiHelper;
 
-public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implements ChatAttachAlertDocumentLayout.DocumentSelectActivityDelegate {
+public class NekoEmojiSettingsActivity extends BaseUsefulSettingsActivity implements ChatAttachAlertDocumentLayout.DocumentSelectActivityDelegate {
 
     private static final int menu_delete = 0;
     private static final int menu_share = 1;

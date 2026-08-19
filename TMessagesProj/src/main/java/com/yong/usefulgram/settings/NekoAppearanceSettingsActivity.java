@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import com.yong.usefulgram.NekoConfig;
 import com.yong.usefulgram.helpers.EmojiHelper;
 
-public class NekoAppearanceSettingsActivity extends BaseNekoSettingsActivity {
+public class NekoAppearanceSettingsActivity extends BaseUsefulSettingsActivity {
 
     private final int emojiSetsRow = rowId++;
     private final int predictiveBackAnimationRow = rowId++;

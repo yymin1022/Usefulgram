@@ -31,7 +31,7 @@ import com.yong.usefulgram.helpers.AnalyticsHelper;
 import com.yong.usefulgram.helpers.SettingsHelper;
 import com.yong.usefulgram.helpers.remote.UpdateHelper;
 
-public class NekoExperimentalSettingsActivity extends BaseNekoSettingsActivity {
+public class NekoExperimentalSettingsActivity extends BaseUsefulSettingsActivity {
 
     private final int downloadSpeedBoostRow = rowId++;
     private final int localCustomEmojiRow = rowId++;

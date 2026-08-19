@@ -51,9 +51,9 @@ import java.util.HashSet;
 import java.util.List;
 
 import com.yong.usefulgram.helpers.EntitiesHelper;
-import com.yong.usefulgram.settings.BaseNekoSettingsActivity;
+import com.yong.usefulgram.settings.BaseUsefulSettingsActivity;
 
-public class JsonActivity extends BaseNekoSettingsActivity {
+public class JsonActivity extends BaseUsefulSettingsActivity {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 

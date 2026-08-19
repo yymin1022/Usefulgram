@@ -23,7 +23,7 @@ import com.yong.usefulgram.translator.Translator;
 import com.yong.usefulgram.translator.TranslatorApps;
 import com.yong.usefulgram.translator.deepl.DeepLOAuth;
 
-public class NekoGeneralSettingsActivity extends BaseNekoSettingsActivity {
+public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
 
     private final int ipv6Row = rowId++;
 
@@ -103,7 +103,7 @@ public class NekoGeneralSettingsActivity extends BaseNekoSettingsActivity {
             case NekoConfig.TRANS_TYPE_TG -> LocaleController.getString(R.string.TranslatorTypeTG);
             case NekoConfig.TRANS_TYPE_EXTERNAL ->
                     LocaleController.getString(R.string.TranslatorTypeExternal);
-            default -> LocaleController.getString(R.string.TranslatorTypeNeko);
+            default -> LocaleController.getString(R.string.TranslatorTypeUseful);
         };
     }
 

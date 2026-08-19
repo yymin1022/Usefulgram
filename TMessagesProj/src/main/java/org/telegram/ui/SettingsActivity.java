@@ -152,7 +152,7 @@ import me.vkryl.android.animator.FactorAnimator;
 
 import com.yong.usefulgram.helpers.PasscodeHelper;
 import com.yong.usefulgram.session.SessionQr;
-import com.yong.usefulgram.settings.NekoSettingsActivity;
+import com.yong.usefulgram.settings.UsefulSettingsActivity;
 
 import java.util.HashSet;
 
@@ -816,7 +816,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         items.add(SettingCell.Factory.of(10, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_language, getString(R.string.SettingsLanguage), LocaleController.getCurrentLanguageName()));
 
         items.add(UItem.asShadow(null));
-        items.add(SettingCell.Factory.of(50, 0xFFD1E4FF, 0xFF9EC5FF, R.drawable.filled_profile_settings, getString(R.string.NekoSettings)));
+        items.add(SettingCell.Factory.of(50, 0xFFD1E4FF, 0xFF9EC5FF, R.drawable.filled_profile_settings, getString(R.string.UsefulSettings)));
 
         items.add(UItem.asShadow(null));
         if (!walletAbove && getMessagesController().config.walletAvailable.get()) {
@@ -996,7 +996,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 break;
             }
             case 50: {
-                presentSettingFragment(new NekoSettingsActivity());
+                presentSettingFragment(new UsefulSettingsActivity());
                 break;
             }
         }

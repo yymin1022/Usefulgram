@@ -33,7 +33,7 @@ import java.util.Locale;
 import com.yong.usefulgram.NekoConfig;
 import com.yong.usefulgram.translator.Translator;
 
-public class NekoLanguagesSelectActivity extends BaseNekoSettingsActivity {
+public class NekoLanguagesSelectActivity extends BaseUsefulSettingsActivity {
 
     public static final int TYPE_RESTRICTED = 0;
     public static final int TYPE_TARGET = 1;

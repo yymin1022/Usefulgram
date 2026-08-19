@@ -42,10 +42,10 @@ import java.util.Locale;
 
 import com.yong.usefulgram.helpers.MessageHelper;
 import com.yong.usefulgram.helpers.UserHelper;
-import com.yong.usefulgram.settings.BaseNekoSettingsActivity;
+import com.yong.usefulgram.settings.BaseUsefulSettingsActivity;
 import com.yong.usefulgram.tlv.TlViewer;
 
-public class MessageDetailsActivity extends BaseNekoSettingsActivity implements NotificationCenter.NotificationCenterDelegate {
+public class MessageDetailsActivity extends BaseUsefulSettingsActivity implements NotificationCenter.NotificationCenterDelegate {
 
     private final MessageObject messageObject;
     private final boolean noforwards;
