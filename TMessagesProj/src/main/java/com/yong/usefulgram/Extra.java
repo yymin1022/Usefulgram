@@ -1,4 +1,4 @@
-package tw.nekomimi.nekogram;
+package com.yong.usefulgram;
 
 import org.telegram.messenger.BuildConfig;
 

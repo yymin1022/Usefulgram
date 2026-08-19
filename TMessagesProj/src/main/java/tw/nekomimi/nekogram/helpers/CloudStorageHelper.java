@@ -16,7 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
 
-import tw.nekomimi.nekogram.Extra;
+import com.yong.usefulgram.Extra;
 
 public class CloudStorageHelper extends AccountInstance {
 

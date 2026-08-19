@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import java.util.ArrayList;
 import java.util.function.BiConsumer;
 
-import tw.nekomimi.nekogram.Extra;
+import com.yong.usefulgram.Extra;
 import tw.nekomimi.nekogram.NekoConfig;
 import tw.nekomimi.nekogram.helpers.remote.BaseRemoteHelper;
 
