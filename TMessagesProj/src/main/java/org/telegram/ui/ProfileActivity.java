@@ -362,7 +362,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 import com.yong.usefulgram.BackButtonMenuRecent;
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.SimpleTextViewSwitcher;
 import com.yong.usefulgram.helpers.PopupHelper;
 import com.yong.usefulgram.helpers.remote.ConfigHelper;
@@ -6079,7 +6079,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         avatarContainer2.addView(animatedStatusView);
 
         idTextView = new SimpleTextViewSwitcher(context);
-        idTextView.setVisibility(NekoConfig.idType == NekoConfig.ID_TYPE_HIDDEN ? View.GONE : View.VISIBLE);
+        idTextView.setVisibility(UsefulConfig.idType == UsefulConfig.ID_TYPE_HIDDEN ? View.GONE : View.VISIBLE);
         idTextView.setFactory(() -> {
             SimpleTextView view = new SimpleTextView(context);
             view.setTextColor(applyPeerColor(getThemedColor(Theme.key_actionBarDefaultSubtitle), true, false));
@@ -6753,7 +6753,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             avatarGooey.setBlurIntensity(0f);
             avatarGooey.setGooeyEnabled(false);
             avatarGooey.setVisibility(pullUpProgress >= 1.0f ? View.GONE : View.VISIBLE);
-        } else if (!NekoConfig.gooeyAvatarAnimation) {
+        } else if (!UsefulConfig.gooeyAvatarAnimation) {
             avatarGooey.setAlpha(MathUtils.clamp(1f - (pullUpProgress - 0.5f) / 0.5f, 0f, 1f));
             avatarGooey.setBlurIntensity(0f);
             avatarGooey.setGooeyEnabled(false);
@@ -9828,7 +9828,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 updateTextLayoutBasedOnTranslation();
                 updateCollectibleHint();
 
-                if (NekoConfig.idType != NekoConfig.ID_TYPE_HIDDEN && !searchMode) {
+                if (UsefulConfig.idType != UsefulConfig.ID_TYPE_HIDDEN && !searchMode) {
                     idTextView.setAlpha(diff);
                     idTextView.setTag(diff);
                     if (diff == 0) {
@@ -13670,7 +13670,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         avatarContainer.setVisibility(View.VISIBLE);
         nameTextView.setVisibility(View.VISIBLE);
         onlineTextView.setVisibility(View.VISIBLE);
-        if (NekoConfig.idType != NekoConfig.ID_TYPE_HIDDEN) idTextView.setVisibility(View.VISIBLE);
+        if (UsefulConfig.idType != UsefulConfig.ID_TYPE_HIDDEN) idTextView.setVisibility(View.VISIBLE);
 
         actionBar.onSearchFieldVisibilityChanged(searchTransitionProgress > 0.5f);
         int itemVisibility = searchTransitionProgress > 0.5f ? View.VISIBLE : View.GONE;
@@ -13795,7 +13795,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         nameTextView.setVisibility(hide);
         onlineTextView.setVisibility(hide);
-        if (NekoConfig.idType != NekoConfig.ID_TYPE_HIDDEN) idTextView.setVisibility(hide);
+        if (UsefulConfig.idType != UsefulConfig.ID_TYPE_HIDDEN) idTextView.setVisibility(hide);
 
         if (otherItem != null) {
             otherItem.setAlpha(1f);
@@ -16868,7 +16868,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void updateIdText(boolean showDate, boolean animated, boolean chatFull) {
-        if (idTextView == null || NekoConfig.idType == NekoConfig.ID_TYPE_HIDDEN) {
+        if (idTextView == null || UsefulConfig.idType == UsefulConfig.ID_TYPE_HIDDEN) {
             return;
         }
         if (!showDate && isPulledDown && (!animated || chatFull)) {
@@ -16892,7 +16892,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             } else if (chatId != 0) {
                 var chat = getMessagesController().getChat(chatId);
                 if (chat == null) return;
-                if (NekoConfig.idType == NekoConfig.ID_TYPE_BOTAPI) {
+                if (UsefulConfig.idType == UsefulConfig.ID_TYPE_BOTAPI) {
                     if (ChatObject.isChannel(chat)) {
                         id = -1000000000000L - chat.id;
                     } else {

@@ -21617,11 +21617,11 @@ SPLcom/yong/usefulgram/Extra$1;->getUsername()Ljava/lang/String;
 Lcom/yong/usefulgram/FragmentPreviewWindow;
 SPLcom/yong/usefulgram/FragmentPreviewWindow;-><init>(Landroid/content/Context;Lorg/telegram/ui/ActionBar/ActionBarLayout;)V
 SPLcom/yong/usefulgram/FragmentPreviewWindow;->isVisible()Z
-Lcom/yong/usefulgram/NekoConfig;
-SPLcom/yong/usefulgram/NekoConfig;-><clinit>()V
-SPLcom/yong/usefulgram/NekoConfig;->loadConfig(Z)V
-Lcom/yong/usefulgram/NekoConfig$$ExternalSyntheticLambda0;
-SPLcom/yong/usefulgram/NekoConfig$$ExternalSyntheticLambda0;-><init>()V
+Lcom/yong/usefulgram/UsefulConfig;
+SPLcom/yong/usefulgram/UsefulConfig;-><clinit>()V
+SPLcom/yong/usefulgram/UsefulConfig;->loadConfig(Z)V
+Lcom/yong/usefulgram/UsefulConfig$$ExternalSyntheticLambda0;
+SPLcom/yong/usefulgram/UsefulConfig$$ExternalSyntheticLambda0;-><init>()V
 Lcom/yong/usefulgram/appcompat/AppCompatEditText;
 SPLcom/yong/usefulgram/appcompat/AppCompatEditText;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V
 SPLcom/yong/usefulgram/appcompat/AppCompatEditText;->getText()Landroid/text/Editable;

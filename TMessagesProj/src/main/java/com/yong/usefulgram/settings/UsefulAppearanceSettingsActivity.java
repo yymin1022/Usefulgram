@@ -17,10 +17,10 @@ import org.telegram.ui.LaunchActivity;
 
 import java.util.ArrayList;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.helpers.EmojiHelper;
 
-public class NekoAppearanceSettingsActivity extends BaseUsefulSettingsActivity {
+public class UsefulAppearanceSettingsActivity extends BaseUsefulSettingsActivity {
 
     private final int emojiSetsRow = rowId++;
     private final int predictiveBackAnimationRow = rowId++;
@@ -44,38 +44,38 @@ public class NekoAppearanceSettingsActivity extends BaseUsefulSettingsActivity {
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         items.add(UItem.asHeader(LocaleController.getString(R.string.ChangeChannelNameColor2)));
         items.add(EmojiSetCellFactory.of(emojiSetsRow, LocaleController.getString(R.string.EmojiSets)).slug("emojiSets"));
-        items.add(UItem.asCheck(predictiveBackAnimationRow, LocaleController.getString(R.string.PredictiveBackAnimation)).slug("predictiveBackAnimation").setChecked(NekoConfig.predictiveBackAnimation));
-        items.add(UItem.asCheck(gooeyAvatarAnimationRow, LocaleController.getString(R.string.GooeyAvatarAnimation)).slug("gooeyAvatarAnimation").setChecked(NekoConfig.gooeyAvatarAnimation));
-        items.add(UItem.asCheck(formatTimeWithSecondsRow, LocaleController.getString(R.string.FormatWithSeconds)).slug("formatTimeWithSeconds").setChecked(NekoConfig.formatTimeWithSeconds));
-        items.add(UItem.asCheck(disableNumberRoundingRow, LocaleController.getString(R.string.DisableNumberRounding), "4.8K -> 4777").slug("disableNumberRounding").setChecked(NekoConfig.disableNumberRounding));
-        items.add(UItem.asCheck(hideBottomNavigationBarRow, LocaleController.getString(R.string.HideBottomNavigationBar)).setChecked(NekoConfig.hideBottomNavigationBar).slug("hideBottomNavigationBar"));
-        items.add(TextSettingsCellFactory.of(tabletModeRow, LocaleController.getString(R.string.TabletMode), switch (NekoConfig.tabletMode) {
-            case NekoConfig.TABLET_AUTO -> LocaleController.getString(R.string.TabletModeAuto);
-            case NekoConfig.TABLET_ENABLE -> LocaleController.getString(R.string.Enable);
+        items.add(UItem.asCheck(predictiveBackAnimationRow, LocaleController.getString(R.string.PredictiveBackAnimation)).slug("predictiveBackAnimation").setChecked(UsefulConfig.predictiveBackAnimation));
+        items.add(UItem.asCheck(gooeyAvatarAnimationRow, LocaleController.getString(R.string.GooeyAvatarAnimation)).slug("gooeyAvatarAnimation").setChecked(UsefulConfig.gooeyAvatarAnimation));
+        items.add(UItem.asCheck(formatTimeWithSecondsRow, LocaleController.getString(R.string.FormatWithSeconds)).slug("formatTimeWithSeconds").setChecked(UsefulConfig.formatTimeWithSeconds));
+        items.add(UItem.asCheck(disableNumberRoundingRow, LocaleController.getString(R.string.DisableNumberRounding), "4.8K -> 4777").slug("disableNumberRounding").setChecked(UsefulConfig.disableNumberRounding));
+        items.add(UItem.asCheck(hideBottomNavigationBarRow, LocaleController.getString(R.string.HideBottomNavigationBar)).setChecked(UsefulConfig.hideBottomNavigationBar).slug("hideBottomNavigationBar"));
+        items.add(TextSettingsCellFactory.of(tabletModeRow, LocaleController.getString(R.string.TabletMode), switch (UsefulConfig.tabletMode) {
+            case UsefulConfig.TABLET_AUTO -> LocaleController.getString(R.string.TabletModeAuto);
+            case UsefulConfig.TABLET_ENABLE -> LocaleController.getString(R.string.Enable);
             default -> LocaleController.getString(R.string.Disable);
         }).slug("tabletMode"));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.SavedDialogsTab)));
-        items.add(UItem.asCheck(hideStoriesRow, LocaleController.getString(R.string.HideStories)).slug("hideStories").setChecked(NekoConfig.hideStories));
-        items.add(UItem.asCheck(mediaPreviewRow, LocaleController.getString(R.string.MediaPreview)).slug("mediaPreview").setChecked(NekoConfig.mediaPreview));
-        items.add(UItem.asCheck(miniSenderAvatarRow, LocaleController.getString(R.string.MiniSenderAvatar)).slug("miniSenderAvatar").setChecked(NekoConfig.miniSenderAvatar));
+        items.add(UItem.asCheck(hideStoriesRow, LocaleController.getString(R.string.HideStories)).slug("hideStories").setChecked(UsefulConfig.hideStories));
+        items.add(UItem.asCheck(mediaPreviewRow, LocaleController.getString(R.string.MediaPreview)).slug("mediaPreview").setChecked(UsefulConfig.mediaPreview));
+        items.add(UItem.asCheck(miniSenderAvatarRow, LocaleController.getString(R.string.MiniSenderAvatar)).slug("miniSenderAvatar").setChecked(UsefulConfig.miniSenderAvatar));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.Filters)));
-        items.add(UItem.asCheck(hideAllTabRow, LocaleController.getString(R.string.HideAllTab)).slug("hideAllTab").setChecked(NekoConfig.hideAllTab));
-        items.add(TextSettingsCellFactory.of(tabsTitleTypeRow, LocaleController.getString(R.string.TabTitleType), switch (NekoConfig.tabsTitleType) {
-            case NekoConfig.TITLE_TYPE_TEXT ->
+        items.add(UItem.asCheck(hideAllTabRow, LocaleController.getString(R.string.HideAllTab)).slug("hideAllTab").setChecked(UsefulConfig.hideAllTab));
+        items.add(TextSettingsCellFactory.of(tabsTitleTypeRow, LocaleController.getString(R.string.TabTitleType), switch (UsefulConfig.tabsTitleType) {
+            case UsefulConfig.TITLE_TYPE_TEXT ->
                     LocaleController.getString(R.string.TabTitleTypeText);
-            case NekoConfig.TITLE_TYPE_ICON ->
+            case UsefulConfig.TITLE_TYPE_ICON ->
                     LocaleController.getString(R.string.TabTitleTypeIcon);
             default -> LocaleController.getString(R.string.TabTitleTypeMix);
         }).slug("tabsTitleType"));
-        items.add(TextSettingsCellFactory.of(tabsPositionRow, LocaleController.getString(R.string.TabsPosition), LocaleController.getString(NekoConfig.bottomFilterTabs ? R.string.TabsPositionBottom : R.string.TabsPositionTop)).slug("tabsPosition"));
+        items.add(TextSettingsCellFactory.of(tabsPositionRow, LocaleController.getString(R.string.TabsPosition), LocaleController.getString(UsefulConfig.bottomFilterTabs ? R.string.TabsPositionBottom : R.string.TabsPositionTop)).slug("tabsPosition"));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.LiteOptionsBlur2)));
-        items.add(UItem.asCheck(strokeOnViewsRow, LocaleController.getString(R.string.StrokeOnViews)).setChecked(NekoConfig.strokeOnViews).slug("strokeOnViews"));
+        items.add(UItem.asCheck(strokeOnViewsRow, LocaleController.getString(R.string.StrokeOnViews)).setChecked(UsefulConfig.strokeOnViews).slug("strokeOnViews"));
         items.add(UItem.asShadow(null));
 
     }
@@ -87,13 +87,13 @@ public class NekoAppearanceSettingsActivity extends BaseUsefulSettingsActivity {
             ArrayList<String> arrayList = new ArrayList<>();
             ArrayList<Integer> types = new ArrayList<>();
             arrayList.add(LocaleController.getString(R.string.TabletModeAuto));
-            types.add(NekoConfig.TABLET_AUTO);
+            types.add(UsefulConfig.TABLET_AUTO);
             arrayList.add(LocaleController.getString(R.string.Enable));
-            types.add(NekoConfig.TABLET_ENABLE);
+            types.add(UsefulConfig.TABLET_ENABLE);
             arrayList.add(LocaleController.getString(R.string.Disable));
-            types.add(NekoConfig.TABLET_DISABLE);
-            showPopup(arrayList, types.indexOf(NekoConfig.tabletMode), item, view, i -> {
-                NekoConfig.setTabletMode(types.get(i));
+            types.add(UsefulConfig.TABLET_DISABLE);
+            showPopup(arrayList, types.indexOf(UsefulConfig.tabletMode), item, view, i -> {
+                UsefulConfig.setTabletMode(types.get(i));
                 listView.adapter.notifyItemChanged(position, PARTIAL);
                 AndroidUtilities.resetTabletFlag();
                 if (getParentActivity() instanceof LaunchActivity) {
@@ -101,33 +101,33 @@ public class NekoAppearanceSettingsActivity extends BaseUsefulSettingsActivity {
                 }
             });
         } else if (id == emojiSetsRow) {
-            presentFragment(new NekoEmojiSettingsActivity());
+            presentFragment(new UsefulEmojiSettingsActivity());
         } else if (id == disableNumberRoundingRow) {
-            NekoConfig.toggleDisableNumberRounding();
+            UsefulConfig.toggleDisableNumberRounding();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.disableNumberRounding);
+                ((TextCheckCell) view).setChecked(UsefulConfig.disableNumberRounding);
             }
         } else if (id == mediaPreviewRow) {
-            NekoConfig.toggleMediaPreview();
+            UsefulConfig.toggleMediaPreview();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.mediaPreview);
+                ((TextCheckCell) view).setChecked(UsefulConfig.mediaPreview);
             }
         } else if (id == hideStoriesRow) {
-            NekoConfig.toggleHideStories();
+            UsefulConfig.toggleHideStories();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.hideStories);
+                ((TextCheckCell) view).setChecked(UsefulConfig.hideStories);
             }
             getNotificationCenter().postNotificationName(NotificationCenter.storiesEnabledUpdate);
         } else if (id == formatTimeWithSecondsRow) {
-            NekoConfig.toggleFormatTimeWithSeconds();
+            UsefulConfig.toggleFormatTimeWithSeconds();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.formatTimeWithSeconds);
+                ((TextCheckCell) view).setChecked(UsefulConfig.formatTimeWithSeconds);
             }
             parentLayout.rebuildAllFragmentViews(false, false);
         } else if (id == hideAllTabRow) {
-            NekoConfig.toggleHideAllTab();
+            UsefulConfig.toggleHideAllTab();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.hideAllTab);
+                ((TextCheckCell) view).setChecked(UsefulConfig.hideAllTab);
             }
             getNotificationCenter().postNotificationName(NotificationCenter.dialogFiltersUpdated);
             getNotificationCenter().postNotificationName(NotificationCenter.mainUserInfoChanged);
@@ -135,51 +135,51 @@ public class NekoAppearanceSettingsActivity extends BaseUsefulSettingsActivity {
             ArrayList<String> arrayList = new ArrayList<>();
             ArrayList<Integer> types = new ArrayList<>();
             arrayList.add(LocaleController.getString(R.string.TabTitleTypeText));
-            types.add(NekoConfig.TITLE_TYPE_TEXT);
+            types.add(UsefulConfig.TITLE_TYPE_TEXT);
             arrayList.add(LocaleController.getString(R.string.TabTitleTypeIcon));
-            types.add(NekoConfig.TITLE_TYPE_ICON);
+            types.add(UsefulConfig.TITLE_TYPE_ICON);
             arrayList.add(LocaleController.getString(R.string.TabTitleTypeMix));
-            types.add(NekoConfig.TITLE_TYPE_MIX);
-            showPopup(arrayList, types.indexOf(NekoConfig.tabsTitleType), item, view, i -> {
-                NekoConfig.setTabsTitleType(types.get(i));
+            types.add(UsefulConfig.TITLE_TYPE_MIX);
+            showPopup(arrayList, types.indexOf(UsefulConfig.tabsTitleType), item, view, i -> {
+                UsefulConfig.setTabsTitleType(types.get(i));
                 listView.adapter.notifyItemChanged(position, PARTIAL);
                 getNotificationCenter().postNotificationName(NotificationCenter.dialogFiltersUpdated);
             });
         } else if (id == predictiveBackAnimationRow) {
-            NekoConfig.togglePredictiveBackAnimation();
+            UsefulConfig.togglePredictiveBackAnimation();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.predictiveBackAnimation);
+                ((TextCheckCell) view).setChecked(UsefulConfig.predictiveBackAnimation);
             }
             showRestartBulletin();
         } else if (id == hideBottomNavigationBarRow) {
-            NekoConfig.toggleHideBottomNavigationBar();
+            UsefulConfig.toggleHideBottomNavigationBar();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.hideBottomNavigationBar);
+                ((TextCheckCell) view).setChecked(UsefulConfig.hideBottomNavigationBar);
             }
             parentLayout.rebuildAllFragmentViews(false, false);
         } else if (id == tabsPositionRow) {
             ArrayList<String> arrayList = new ArrayList<>();
             arrayList.add(LocaleController.getString(R.string.TabsPositionTop));
             arrayList.add(LocaleController.getString(R.string.TabsPositionBottom));
-            showPopup(arrayList, NekoConfig.bottomFilterTabs ? 1 : 0, item, view, i -> {
-                NekoConfig.setBottomFilterTabs(i == 1);
+            showPopup(arrayList, UsefulConfig.bottomFilterTabs ? 1 : 0, item, view, i -> {
+                UsefulConfig.setBottomFilterTabs(i == 1);
                 listView.adapter.notifyItemChanged(position, PARTIAL);
                 parentLayout.rebuildAllFragmentViews(false, false);
             });
         } else if (id == strokeOnViewsRow) {
-            NekoConfig.toggleStrokeOnViews();
+            UsefulConfig.toggleStrokeOnViews();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.strokeOnViews);
+                ((TextCheckCell) view).setChecked(UsefulConfig.strokeOnViews);
             }
         } else if (id == gooeyAvatarAnimationRow) {
-            NekoConfig.toggleGooeyAvatarAnimation();
+            UsefulConfig.toggleGooeyAvatarAnimation();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.gooeyAvatarAnimation);
+                ((TextCheckCell) view).setChecked(UsefulConfig.gooeyAvatarAnimation);
             }
         } else if (id == miniSenderAvatarRow) {
-            NekoConfig.toggleMiniSenderAvatar();
+            UsefulConfig.toggleMiniSenderAvatar();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.miniSenderAvatar);
+                ((TextCheckCell) view).setChecked(UsefulConfig.miniSenderAvatar);
             }
         }
     }

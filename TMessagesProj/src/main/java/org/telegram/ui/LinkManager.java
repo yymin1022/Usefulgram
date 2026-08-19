@@ -74,7 +74,7 @@ import java.util.regex.Pattern;
 
 import com.yong.usefulgram.helpers.SettingsHelper;
 import com.yong.usefulgram.helpers.UserHelper;
-import com.yong.usefulgram.settings.NekoLanguagesSelectActivity;
+import com.yong.usefulgram.settings.UsefulLanguagesSelectActivity;
 
 public class LinkManager {
 
@@ -402,7 +402,7 @@ public class LinkManager {
         }
         if ("language".equalsIgnoreCase(first)) { // open_settings = 10;
             if ("do-not-translate".equalsIgnoreCase(second)) {
-                presentFragment(new NekoLanguagesSelectActivity(NekoLanguagesSelectActivity.TYPE_RESTRICTED));
+                presentFragment(new UsefulLanguagesSelectActivity(UsefulLanguagesSelectActivity.TYPE_RESTRICTED));
                 return true;
             }
             presentFragment(new LanguageSelectActivity());

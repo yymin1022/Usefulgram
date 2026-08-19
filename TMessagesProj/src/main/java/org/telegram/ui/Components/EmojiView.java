@@ -165,7 +165,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
@@ -7071,7 +7071,7 @@ public class EmojiView extends FrameLayout implements
                         }
                     });
                     containerLayout.setOnLongClickListener(v -> {
-                        NekoConfig.toggleMinimizedStickerCreator();
+                        UsefulConfig.toggleMinimizedStickerCreator();
                         checkDocuments(false);
                         return true;
                     });
@@ -7169,13 +7169,13 @@ public class EmojiView extends FrameLayout implements
                             }
                         } else if (object == recentStickers) {
                             cell.setText(getString(R.string.RecentStickers), R.drawable.msg_close, getString(R.string.ClearRecentStickersAlertTitle));
-                            if (NekoConfig.minimizedStickerCreator) {
+                            if (UsefulConfig.minimizedStickerCreator) {
                                 cell.setCreate(v -> {
                                     if (fragment instanceof ChatActivity) {
                                         ((ChatActivity) fragment).openAttachMenuForCreatingSticker();
                                     }
                                 }, v -> {
-                                    NekoConfig.toggleMinimizedStickerCreator();
+                                    UsefulConfig.toggleMinimizedStickerCreator();
                                     checkDocuments(false);
                                     return true;
                                 });

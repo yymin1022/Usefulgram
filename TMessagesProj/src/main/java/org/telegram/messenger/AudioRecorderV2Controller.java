@@ -14,7 +14,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.HashSet;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 
 /** Bridges the standalone recorder to Telegram's existing voice-recording lifecycle. */
 final class AudioRecorderV2Controller {
@@ -64,7 +64,7 @@ final class AudioRecorderV2Controller {
                 .setOutputDirectory(outputDirectory)
                 .setMinimumDurationMs(700L)
                 .setMaximumDurationMs(0L)
-                .setNoiseSuppression(NekoConfig.voiceEnhancements ? AudioRecordingSession.NoiseSuppression.SYSTEM : SharedSettings.audioRecorderNoiseSuppression.get())
+                .setNoiseSuppression(UsefulConfig.voiceEnhancements ? AudioRecordingSession.NoiseSuppression.SYSTEM : SharedSettings.audioRecorderNoiseSuppression.get())
                 .setPreviewPlaybackEnabled(false)
                 .setListener(new AudioRecordingSession.Listener() {
                     @Override

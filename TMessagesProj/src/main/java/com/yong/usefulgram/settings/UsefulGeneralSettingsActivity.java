@@ -18,12 +18,12 @@ import org.telegram.ui.Components.UniversalAdapter;
 import java.util.ArrayList;
 import java.util.Locale;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.translator.Translator;
 import com.yong.usefulgram.translator.TranslatorApps;
 import com.yong.usefulgram.translator.deepl.DeepLOAuth;
 
-public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
+public class UsefulGeneralSettingsActivity extends BaseUsefulSettingsActivity {
 
     private final int ipv6Row = rowId++;
 
@@ -58,7 +58,7 @@ public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
         if (names == null || types == null) {
             return "";
         }
-        int index = types.indexOf(NekoConfig.translationProvider);
+        int index = types.indexOf(UsefulConfig.translationProvider);
         if (index < 0) {
             return "";
         } else {
@@ -67,7 +67,7 @@ public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
     }
 
     private CharSequence getTranslationTarget() {
-        var language = NekoConfig.translationTarget;
+        var language = UsefulConfig.translationTarget;
         CharSequence value;
         if (language.equals("app")) {
             value = LocaleController.getString(R.string.TranslationTargetApp);
@@ -99,9 +99,9 @@ public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
     }
 
     private CharSequence getTranslatorType() {
-        return switch (NekoConfig.transType) {
-            case NekoConfig.TRANS_TYPE_TG -> LocaleController.getString(R.string.TranslatorTypeTG);
-            case NekoConfig.TRANS_TYPE_EXTERNAL ->
+        return switch (UsefulConfig.transType) {
+            case UsefulConfig.TRANS_TYPE_TG -> LocaleController.getString(R.string.TranslatorTypeTG);
+            case UsefulConfig.TRANS_TYPE_EXTERNAL ->
                     LocaleController.getString(R.string.TranslatorTypeExternal);
             default -> LocaleController.getString(R.string.TranslatorTypeUseful);
         };
@@ -131,22 +131,22 @@ public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         items.add(UItem.asHeader(LocaleController.getString(R.string.Connection)));
-        items.add(UItem.asCheck(ipv6Row, LocaleController.getString(R.string.PreferIPv6)).slug("ipv6").setChecked(NekoConfig.preferIPv6));
+        items.add(UItem.asCheck(ipv6Row, LocaleController.getString(R.string.PreferIPv6)).slug("ipv6").setChecked(UsefulConfig.preferIPv6));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.Translator)));
         items.add(TextSettingsCellFactory.of(translatorTypeRow, LocaleController.getString(R.string.TranslatorType), getTranslatorType()).slug("translatorType"));
-        if (NekoConfig.transType != NekoConfig.TRANS_TYPE_EXTERNAL) {
-            if (NekoConfig.transType == NekoConfig.TRANS_TYPE_NEKO) {
-                items.add(UItem.asCheck(showOriginalRow, LocaleController.getString(R.string.TranslatorShowOriginal)).slug("showOriginalRow").setChecked(NekoConfig.showOriginal));
+        if (UsefulConfig.transType != UsefulConfig.TRANS_TYPE_EXTERNAL) {
+            if (UsefulConfig.transType == UsefulConfig.TRANS_TYPE_NEKO) {
+                items.add(UItem.asCheck(showOriginalRow, LocaleController.getString(R.string.TranslatorShowOriginal)).slug("showOriginalRow").setChecked(UsefulConfig.showOriginal));
             }
             items.add(TextSettingsCellFactory.of(translationProviderRow, LocaleController.getString(R.string.TranslationProviderShort), getTranslationProvider()).slug("translationProvider"));
-            if (Translator.PROVIDER_DEEPL.equals(NekoConfig.translationProvider)) {
+            if (Translator.PROVIDER_DEEPL.equals(UsefulConfig.translationProvider)) {
                 items.add(TextSettingsCellFactory.of(deeplAuthRow, LocaleController.getString(R.string.ProviderDeepLTranslate), getDeepLState()).slug("deeplAUth"));
             }
             items.add(TextSettingsCellFactory.of(translationTargetRow, LocaleController.getString(R.string.TranslationTarget), getTranslationTarget()).slug("translationTarget"));
             items.add(TextSettingsCellFactory.of(doNotTranslateRow, LocaleController.getString(R.string.DoNotTranslate), getRestrictedLanguages()).slug("doNotTranslate"));
-            items.add(UItem.asCheck(autoTranslateRow, LocaleController.getString(R.string.AutoTranslate), LocaleController.getString(R.string.AutoTranslateAbout)).slug("autoTranslate").setChecked(NekoConfig.autoTranslate));
+            items.add(UItem.asCheck(autoTranslateRow, LocaleController.getString(R.string.AutoTranslate), LocaleController.getString(R.string.AutoTranslateAbout)).slug("autoTranslate").setChecked(UsefulConfig.autoTranslate));
         } else {
             items.add(TextSettingsCellFactory.of(translatorExternalAppRow, LocaleController.getString(R.string.TranslationProviderShort), getTranslatorExternalApp()).slug("translatorExternalApp"));
         }
@@ -154,24 +154,24 @@ public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
 
         if (getMessagesController().newsFeedAllowed()) {
             items.add(UItem.asHeader(LocaleController.getString(R.string.NewsTitle)));
-            items.add(UItem.asCheck(hideNewsFromNavRow, LocaleController.getString(R.string.HideNewsFromNav)).slug("hideNewsFromNav").setChecked(NekoConfig.hideNewsFromNav));
-            items.add(UItem.asCheck(hideForYouRow, LocaleController.getString(R.string.HideNewsForYou)).slug("hideNewsForYou").setChecked(NekoConfig.hideNewsForYou));
+            items.add(UItem.asCheck(hideNewsFromNavRow, LocaleController.getString(R.string.HideNewsFromNav)).slug("hideNewsFromNav").setChecked(UsefulConfig.hideNewsFromNav));
+            items.add(UItem.asCheck(hideForYouRow, LocaleController.getString(R.string.HideNewsForYou)).slug("hideNewsForYou").setChecked(UsefulConfig.hideNewsForYou));
             items.add(UItem.asShadow(null));
         }
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.Notifications)));
-        items.add(UItem.asCheck(accentAsNotificationColorRow, LocaleController.getString(R.string.AccentAsNotificationColor)).slug("accentAsNotificationColor").setChecked(NekoConfig.accentAsNotificationColor));
-        items.add(UItem.asCheck(silenceNonContactsRow, LocaleController.getString(R.string.SilenceNonContacts)).slug("silenceNonContacts").setChecked(NekoConfig.silenceNonContacts));
+        items.add(UItem.asCheck(accentAsNotificationColorRow, LocaleController.getString(R.string.AccentAsNotificationColor)).slug("accentAsNotificationColor").setChecked(UsefulConfig.accentAsNotificationColor));
+        items.add(UItem.asCheck(silenceNonContactsRow, LocaleController.getString(R.string.SilenceNonContacts)).slug("silenceNonContacts").setChecked(UsefulConfig.silenceNonContacts));
         items.add(UItem.asShadow(LocaleController.getString(R.string.SilenceNonContactsAbout)));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.UserColorTabProfile)));
-        items.add(TextSettingsCellFactory.of(nameOrderRow, LocaleController.getString(R.string.NameOrder), switch (NekoConfig.nameOrder) {
+        items.add(TextSettingsCellFactory.of(nameOrderRow, LocaleController.getString(R.string.NameOrder), switch (UsefulConfig.nameOrder) {
             case 2 -> LocaleController.getString(R.string.LastFirst);
             default -> LocaleController.getString(R.string.FirstLast);
         }).slug("nameOrder"));
-        items.add(TextSettingsCellFactory.of(idTypeRow, LocaleController.getString(R.string.IdType), switch (NekoConfig.idType) {
-            case NekoConfig.ID_TYPE_HIDDEN -> LocaleController.getString(R.string.IdTypeHidden);
-            case NekoConfig.ID_TYPE_BOTAPI -> LocaleController.getString(R.string.IdTypeBOTAPI);
+        items.add(TextSettingsCellFactory.of(idTypeRow, LocaleController.getString(R.string.IdType), switch (UsefulConfig.idType) {
+            case UsefulConfig.ID_TYPE_HIDDEN -> LocaleController.getString(R.string.IdTypeHidden);
+            case UsefulConfig.ID_TYPE_BOTAPI -> LocaleController.getString(R.string.IdTypeBOTAPI);
             default -> LocaleController.getString(R.string.IdTypeAPI);
         }).slug("idType"));
         items.add(UItem.asShadow(LocaleController.getString(R.string.IdTypeAbout)));
@@ -179,16 +179,16 @@ public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             items.add(UItem.asHeader(LocaleController.getString(R.string.Streaming)));
             items.add(TextSettingsCellFactory.of(externalStreamingProtocolRow, LocaleController.getString(R.string.ExternalStreamingProtocol),
-                    LocaleController.getString(NekoConfig.forceHttpStreaming ?
+                    LocaleController.getString(UsefulConfig.forceHttpStreaming ?
                             R.string.ExternalStreamingProtocolHttp :
                             R.string.ExternalStreamingProtocolContentProvider)).slug("externalStreamingProtocol"));
             items.add(UItem.asShadow(LocaleController.getString(R.string.ExternalStreamingProtocolDescription)));
         }
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.General)));
-        items.add(UItem.asCheck(disabledInstantCameraRow, LocaleController.getString(R.string.DisableInstantCamera)).slug("disabledInstantCamera").setChecked(NekoConfig.disableInstantCamera));
-        items.add(UItem.asCheck(askBeforeCallRow, LocaleController.getString(R.string.AskBeforeCalling)).slug("askBeforeCall").setChecked(NekoConfig.askBeforeCall));
-        items.add(UItem.asCheck(openArchiveOnPullRow, LocaleController.getString(R.string.OpenArchiveOnPull)).slug("openArchiveOnPull").setChecked(NekoConfig.openArchiveOnPull));
+        items.add(UItem.asCheck(disabledInstantCameraRow, LocaleController.getString(R.string.DisableInstantCamera)).slug("disabledInstantCamera").setChecked(UsefulConfig.disableInstantCamera));
+        items.add(UItem.asCheck(askBeforeCallRow, LocaleController.getString(R.string.AskBeforeCalling)).slug("askBeforeCall").setChecked(UsefulConfig.askBeforeCall));
+        items.add(UItem.asCheck(openArchiveOnPullRow, LocaleController.getString(R.string.OpenArchiveOnPull)).slug("openArchiveOnPull").setChecked(UsefulConfig.openArchiveOnPull));
         items.add(UItem.asShadow(null));
     }
 
@@ -196,9 +196,9 @@ public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
     protected void onItemClick(UItem item, View view, int position, float x, float y) {
         var id = item.id;
         if (id == ipv6Row) {
-            NekoConfig.togglePreferIPv6();
+            UsefulConfig.togglePreferIPv6();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.preferIPv6);
+                ((TextCheckCell) view).setChecked(UsefulConfig.preferIPv6);
             }
             for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
                 if (UserConfig.getInstance(a).isClientActivated()) {
@@ -206,9 +206,9 @@ public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
                 }
             }
         } else if (id == disabledInstantCameraRow) {
-            NekoConfig.toggleDisableInstantCamera();
+            UsefulConfig.toggleDisableInstantCamera();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.disableInstantCamera);
+                ((TextCheckCell) view).setChecked(UsefulConfig.disableInstantCamera);
             }
         } else if (id == nameOrderRow) {
             ArrayList<String> arrayList = new ArrayList<>();
@@ -217,20 +217,20 @@ public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
             types.add(1);
             arrayList.add(LocaleController.getString(R.string.LastFirst));
             types.add(2);
-            showPopup(arrayList, types.indexOf(NekoConfig.nameOrder), item, view, i -> {
-                NekoConfig.setNameOrder(types.get(i));
+            showPopup(arrayList, types.indexOf(UsefulConfig.nameOrder), item, view, i -> {
+                UsefulConfig.setNameOrder(types.get(i));
                 listView.adapter.notifyItemChanged(position, PARTIAL);
                 parentLayout.rebuildAllFragmentViews(false, false);
             });
         } else if (id == translationProviderRow) {
-            var oldProvider = NekoConfig.translationProvider;
+            var oldProvider = UsefulConfig.translationProvider;
             Translator.showTranslationProviderSelector(this, view, param -> {
                 item.textValue = getTranslationProvider();
                 listView.adapter.notifyItemChanged(position, PARTIAL);
                 if (!param) {
                     updateLanguageItems();
                 }
-                var newProvider = NekoConfig.translationProvider;
+                var newProvider = UsefulConfig.translationProvider;
                 if (!oldProvider.equals(newProvider)) {
                     if (Translator.PROVIDER_DEEPL.equals(oldProvider)) {
                         notifyItemRemoved(deeplAuthRow);
@@ -244,81 +244,81 @@ public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
         } else if (id == translationTargetRow) {
             Translator.showTranslationTargetSelector(this, view, this::updateLanguageItems);
         } else if (id == openArchiveOnPullRow) {
-            NekoConfig.toggleOpenArchiveOnPull();
+            UsefulConfig.toggleOpenArchiveOnPull();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.openArchiveOnPull);
+                ((TextCheckCell) view).setChecked(UsefulConfig.openArchiveOnPull);
             }
         } else if (id == askBeforeCallRow) {
-            NekoConfig.toggleAskBeforeCall();
+            UsefulConfig.toggleAskBeforeCall();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.askBeforeCall);
+                ((TextCheckCell) view).setChecked(UsefulConfig.askBeforeCall);
             }
         } else if (id == idTypeRow) {
             ArrayList<String> arrayList = new ArrayList<>();
             ArrayList<Integer> types = new ArrayList<>();
             arrayList.add(LocaleController.getString(R.string.IdTypeHidden));
-            types.add(NekoConfig.ID_TYPE_HIDDEN);
+            types.add(UsefulConfig.ID_TYPE_HIDDEN);
             arrayList.add(LocaleController.getString(R.string.IdTypeAPI));
-            types.add(NekoConfig.ID_TYPE_API);
+            types.add(UsefulConfig.ID_TYPE_API);
             arrayList.add(LocaleController.getString(R.string.IdTypeBOTAPI));
-            types.add(NekoConfig.ID_TYPE_BOTAPI);
-            showPopup(arrayList, types.indexOf(NekoConfig.idType), item, view, i -> {
-                NekoConfig.setIdType(types.get(i));
+            types.add(UsefulConfig.ID_TYPE_BOTAPI);
+            showPopup(arrayList, types.indexOf(UsefulConfig.idType), item, view, i -> {
+                UsefulConfig.setIdType(types.get(i));
                 listView.adapter.notifyItemChanged(position, PARTIAL);
                 parentLayout.rebuildAllFragmentViews(false, false);
             });
         } else if (id == accentAsNotificationColorRow) {
-            NekoConfig.toggleAccentAsNotificationColor();
+            UsefulConfig.toggleAccentAsNotificationColor();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.accentAsNotificationColor);
+                ((TextCheckCell) view).setChecked(UsefulConfig.accentAsNotificationColor);
             }
         } else if (id == silenceNonContactsRow) {
-            NekoConfig.toggleSilenceNonContacts();
+            UsefulConfig.toggleSilenceNonContacts();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.silenceNonContacts);
+                ((TextCheckCell) view).setChecked(UsefulConfig.silenceNonContacts);
             }
         } else if (id == translatorTypeRow) {
-            int oldType = NekoConfig.transType;
+            int oldType = UsefulConfig.transType;
             Translator.showTranslatorTypeSelector(this, view, () -> {
-                int newType = NekoConfig.transType;
+                int newType = UsefulConfig.transType;
                 item.textValue = getTranslatorType();
                 listView.adapter.notifyItemChanged(position, PARTIAL);
                 if (oldType != newType) {
                     int count = 4;
-                    if (oldType == NekoConfig.TRANS_TYPE_NEKO || newType == NekoConfig.TRANS_TYPE_NEKO) {
+                    if (oldType == UsefulConfig.TRANS_TYPE_NEKO || newType == UsefulConfig.TRANS_TYPE_NEKO) {
                         count++;
                     }
-                    if (Translator.PROVIDER_DEEPL.equals(NekoConfig.translationProvider)) {
+                    if (Translator.PROVIDER_DEEPL.equals(UsefulConfig.translationProvider)) {
                         count++;
                     }
-                    if (oldType == NekoConfig.TRANS_TYPE_EXTERNAL) {
+                    if (oldType == UsefulConfig.TRANS_TYPE_EXTERNAL) {
                         notifyItemRemoved(translatorExternalAppRow);
                         updateRows();
                         notifyItemRangeInserted(translationProviderRow, count);
-                    } else if (newType == NekoConfig.TRANS_TYPE_EXTERNAL) {
+                    } else if (newType == UsefulConfig.TRANS_TYPE_EXTERNAL) {
                         notifyItemRangeRemoved(translationProviderRow, count);
                         updateRows();
                         notifyItemInserted(translatorExternalAppRow);
-                    } else if (oldType == NekoConfig.TRANS_TYPE_NEKO) {
+                    } else if (oldType == UsefulConfig.TRANS_TYPE_NEKO) {
                         notifyItemRemoved(showOriginalRow);
                         updateRows();
-                    } else if (newType == NekoConfig.TRANS_TYPE_NEKO) {
+                    } else if (newType == UsefulConfig.TRANS_TYPE_NEKO) {
                         updateRows();
                         notifyItemInserted(showOriginalRow);
                     }
                 }
             });
         } else if (id == doNotTranslateRow) {
-            presentFragment(new NekoLanguagesSelectActivity(NekoLanguagesSelectActivity.TYPE_RESTRICTED));
+            presentFragment(new UsefulLanguagesSelectActivity(UsefulLanguagesSelectActivity.TYPE_RESTRICTED));
         } else if (id == autoTranslateRow) {
-            NekoConfig.toggleAutoTranslate();
+            UsefulConfig.toggleAutoTranslate();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.autoTranslate);
+                ((TextCheckCell) view).setChecked(UsefulConfig.autoTranslate);
             }
         } else if (id == showOriginalRow) {
-            NekoConfig.toggleShowOriginal();
+            UsefulConfig.toggleShowOriginal();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.showOriginal);
+                ((TextCheckCell) view).setChecked(UsefulConfig.showOriginal);
             }
         } else if (id == translatorExternalAppRow) {
             Translator.showTranslationProviderSelector(this, view, param -> {
@@ -348,19 +348,19 @@ public class NekoGeneralSettingsActivity extends BaseUsefulSettingsActivity {
             ArrayList<String> arrayList = new ArrayList<>();
             arrayList.add(LocaleController.getString(R.string.ExternalStreamingProtocolContentProvider));
             arrayList.add(LocaleController.getString(R.string.ExternalStreamingProtocolHttp));
-            showPopup(arrayList, NekoConfig.forceHttpStreaming ? 1 : 0, item, view, i -> {
-                NekoConfig.setForceHttpStreaming(i == 1);
+            showPopup(arrayList, UsefulConfig.forceHttpStreaming ? 1 : 0, item, view, i -> {
+                UsefulConfig.setForceHttpStreaming(i == 1);
                 listView.adapter.notifyItemChanged(position, PARTIAL);
             });
         } else if (id == hideNewsFromNavRow) {
-            NekoConfig.toggleHideNewsFromNav();
+            UsefulConfig.toggleHideNewsFromNav();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.hideNewsFromNav);
+                ((TextCheckCell) view).setChecked(UsefulConfig.hideNewsFromNav);
             }
         } else if (id == hideForYouRow) {
-            NekoConfig.toggleHideNewsForYou();
+            UsefulConfig.toggleHideNewsForYou();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.hideNewsForYou);
+                ((TextCheckCell) view).setChecked(UsefulConfig.hideNewsForYou);
             }
             parentLayout.rebuildAllFragmentViews(false, false);
         }

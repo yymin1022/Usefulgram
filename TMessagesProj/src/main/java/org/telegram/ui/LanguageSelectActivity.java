@@ -65,7 +65,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Timer;
 
-import com.yong.usefulgram.settings.NekoGeneralSettingsActivity;
+import com.yong.usefulgram.settings.UsefulGeneralSettingsActivity;
 
 public class LanguageSelectActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -297,7 +297,7 @@ public class LanguageSelectActivity extends BaseFragment implements Notification
 //                            .show();
 //                            return;
 //                    }
-                    presentFragment(new NekoGeneralSettingsActivity());
+                    presentFragment(new UsefulGeneralSettingsActivity());
                     return;
                 }
                 if (getParentActivity() == null || parentLayout == null || !(view instanceof TextRadioCell)) {

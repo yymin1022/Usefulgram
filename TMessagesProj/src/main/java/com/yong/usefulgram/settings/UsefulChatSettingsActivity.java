@@ -39,12 +39,12 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 
 import java.util.ArrayList;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.helpers.EntitiesHelper;
 import com.yong.usefulgram.helpers.VoiceEnhancementsHelper;
 import com.yong.usefulgram.helpers.WhisperHelper;
 
-public class NekoChatSettingsActivity extends BaseUsefulSettingsActivity {
+public class UsefulChatSettingsActivity extends BaseUsefulSettingsActivity {
 
     private final int stickerSizeRow = rowId++;
     private final int stickerPreviewRow = rowId++;
@@ -83,50 +83,50 @@ public class NekoChatSettingsActivity extends BaseUsefulSettingsActivity {
 
     public String getDoubleTapActionText(int action) {
         return switch (action) {
-            case NekoConfig.DOUBLE_TAP_ACTION_REACTION ->
+            case UsefulConfig.DOUBLE_TAP_ACTION_REACTION ->
                     LocaleController.getString(R.string.Reactions);
-            case NekoConfig.DOUBLE_TAP_ACTION_TRANSLATE ->
+            case UsefulConfig.DOUBLE_TAP_ACTION_TRANSLATE ->
                     LocaleController.getString(R.string.TranslateMessage);
-            case NekoConfig.DOUBLE_TAP_ACTION_REPLY -> LocaleController.getString(R.string.Reply);
-            case NekoConfig.DOUBLE_TAP_ACTION_SAVE ->
+            case UsefulConfig.DOUBLE_TAP_ACTION_REPLY -> LocaleController.getString(R.string.Reply);
+            case UsefulConfig.DOUBLE_TAP_ACTION_SAVE ->
                     LocaleController.getString(R.string.AddToSavedMessages);
-            case NekoConfig.DOUBLE_TAP_ACTION_REPEAT -> LocaleController.getString(R.string.Repeat);
-            case NekoConfig.DOUBLE_TAP_ACTION_EDIT -> LocaleController.getString(R.string.Edit);
+            case UsefulConfig.DOUBLE_TAP_ACTION_REPEAT -> LocaleController.getString(R.string.Repeat);
+            case UsefulConfig.DOUBLE_TAP_ACTION_EDIT -> LocaleController.getString(R.string.Edit);
             default -> LocaleController.getString(R.string.Disable);
         };
     }
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
-        items.add(StickerSizeCellFactory.of(stickerSizeRow, LocaleController.getString(R.string.StickerSize), NekoConfig.stickerSize, progress -> {
-            NekoConfig.setStickerSize(progress);
+        items.add(StickerSizeCellFactory.of(stickerSizeRow, LocaleController.getString(R.string.StickerSize), UsefulConfig.stickerSize, progress -> {
+            UsefulConfig.setStickerSize(progress);
             updateStickerCell();
         }).slug("stickerSize"));
         items.add(StickerPreviewCellFactory.of(stickerPreviewRow));
-        items.add(UItem.asCheck(hideTimeOnStickerRow, LocaleController.getString(R.string.HideTimeOnSticker)).slug("hideTimeOnSticker").setChecked(NekoConfig.hideTimeOnSticker));
-        items.add(UItem.asCheck(showTimeHintRow, LocaleController.getString(R.string.ShowTimeHint), LocaleController.getString(R.string.ShowTimeHintDesc)).slug("showTimeHint").setChecked(NekoConfig.showTimeHint));
-        items.add(UItem.asCheck(reducedColorsRow, LocaleController.getString(R.string.ReducedColors)).slug("reducedColors").setChecked(NekoConfig.reducedColors));
+        items.add(UItem.asCheck(hideTimeOnStickerRow, LocaleController.getString(R.string.HideTimeOnSticker)).slug("hideTimeOnSticker").setChecked(UsefulConfig.hideTimeOnSticker));
+        items.add(UItem.asCheck(showTimeHintRow, LocaleController.getString(R.string.ShowTimeHint), LocaleController.getString(R.string.ShowTimeHintDesc)).slug("showTimeHint").setChecked(UsefulConfig.showTimeHint));
+        items.add(UItem.asCheck(reducedColorsRow, LocaleController.getString(R.string.ReducedColors)).slug("reducedColors").setChecked(UsefulConfig.reducedColors));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.Chat)));
-        items.add(UItem.asCheck(ignoreBlockedRow, LocaleController.getString(R.string.IgnoreBlocked), LocaleController.getString(R.string.IgnoreBlockedAbout)).slug("ignoreBlocked").setChecked(NekoConfig.ignoreBlocked));
-        items.add(UItem.asCheck(quickForwardRow, LocaleController.getString(R.string.QuickForward)).slug("quickForward").setChecked(NekoConfig.quickForward));
-        items.add(UItem.asCheck(hideKeyboardOnChatScrollRow, LocaleController.getString(R.string.HideKeyboardOnChatScroll)).slug("hideKeyboardOnChatScroll").setChecked(NekoConfig.hideKeyboardOnChatScroll));
-        items.add(UItem.asCheck(tryToOpenAllLinksInIVRow, LocaleController.getString(R.string.OpenAllLinksInInstantView)).slug("tryToOpenAllLinksInIV").setChecked(NekoConfig.tryToOpenAllLinksInIV));
-        items.add(UItem.asCheck(disableJumpToNextRow, LocaleController.getString(R.string.DisableJumpToNextChannel)).slug("disableJumpToNext").setChecked(NekoConfig.disableJumpToNextChannel));
-        items.add(UItem.asCheck(disableGreetingStickerRow, LocaleController.getString(R.string.DisableGreetingSticker)).slug("disableGreetingSticker").setChecked(NekoConfig.disableGreetingSticker));
-        items.add(UItem.asCheck(hideChannelBottomButtonsRow, LocaleController.getString(R.string.HideChannelBottomButtons)).slug("hideChannelBottomButtons").setChecked(NekoConfig.hideChannelBottomButtons));
-        items.add(TextSettingsCellFactory.of(doubleTapActionRow, LocaleController.getString(R.string.DoubleTapAction), NekoConfig.doubleTapInAction == NekoConfig.doubleTapOutAction ?
-                getDoubleTapActionText(NekoConfig.doubleTapInAction) :
-                getDoubleTapActionText(NekoConfig.doubleTapInAction) + ", " + getDoubleTapActionText(NekoConfig.doubleTapOutAction)).slug("doubleTapAction"));
-        items.add(TextSettingsCellFactory.of(maxRecentStickersRow, LocaleController.getString(R.string.MaxRecentStickers), String.valueOf(NekoConfig.maxRecentStickers)).slug("maxRecentStickers"));
+        items.add(UItem.asCheck(ignoreBlockedRow, LocaleController.getString(R.string.IgnoreBlocked), LocaleController.getString(R.string.IgnoreBlockedAbout)).slug("ignoreBlocked").setChecked(UsefulConfig.ignoreBlocked));
+        items.add(UItem.asCheck(quickForwardRow, LocaleController.getString(R.string.QuickForward)).slug("quickForward").setChecked(UsefulConfig.quickForward));
+        items.add(UItem.asCheck(hideKeyboardOnChatScrollRow, LocaleController.getString(R.string.HideKeyboardOnChatScroll)).slug("hideKeyboardOnChatScroll").setChecked(UsefulConfig.hideKeyboardOnChatScroll));
+        items.add(UItem.asCheck(tryToOpenAllLinksInIVRow, LocaleController.getString(R.string.OpenAllLinksInInstantView)).slug("tryToOpenAllLinksInIV").setChecked(UsefulConfig.tryToOpenAllLinksInIV));
+        items.add(UItem.asCheck(disableJumpToNextRow, LocaleController.getString(R.string.DisableJumpToNextChannel)).slug("disableJumpToNext").setChecked(UsefulConfig.disableJumpToNextChannel));
+        items.add(UItem.asCheck(disableGreetingStickerRow, LocaleController.getString(R.string.DisableGreetingSticker)).slug("disableGreetingSticker").setChecked(UsefulConfig.disableGreetingSticker));
+        items.add(UItem.asCheck(hideChannelBottomButtonsRow, LocaleController.getString(R.string.HideChannelBottomButtons)).slug("hideChannelBottomButtons").setChecked(UsefulConfig.hideChannelBottomButtons));
+        items.add(TextSettingsCellFactory.of(doubleTapActionRow, LocaleController.getString(R.string.DoubleTapAction), UsefulConfig.doubleTapInAction == UsefulConfig.doubleTapOutAction ?
+                getDoubleTapActionText(UsefulConfig.doubleTapInAction) :
+                getDoubleTapActionText(UsefulConfig.doubleTapInAction) + ", " + getDoubleTapActionText(UsefulConfig.doubleTapOutAction)).slug("doubleTapAction"));
+        items.add(TextSettingsCellFactory.of(maxRecentStickersRow, LocaleController.getString(R.string.MaxRecentStickers), String.valueOf(UsefulConfig.maxRecentStickers)).slug("maxRecentStickers"));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.SpeechToTextTranscriptionHeader)));
-        items.add(TextSettingsCellFactory.of(transcribeProviderRow, LocaleController.getString(R.string.TranscribeProviderShort), switch (NekoConfig.transcribeProvider) {
-            case NekoConfig.TRANSCRIBE_AUTO ->
+        items.add(TextSettingsCellFactory.of(transcribeProviderRow, LocaleController.getString(R.string.TranscribeProviderShort), switch (UsefulConfig.transcribeProvider) {
+            case UsefulConfig.TRANSCRIBE_AUTO ->
                     LocaleController.getString(R.string.TranscribeProviderAuto);
-            case NekoConfig.TRANSCRIBE_WORKERSAI ->
+            case UsefulConfig.TRANSCRIBE_WORKERSAI ->
                     LocaleController.getString(R.string.TranscribeProviderWorkersAI);
             default -> "Telegram";
         }).slug("transcribeProvider"));
@@ -134,43 +134,43 @@ public class NekoChatSettingsActivity extends BaseUsefulSettingsActivity {
         items.add(UItem.asShadow(LocaleController.formatString(R.string.TranscribeProviderDesc, LocaleController.getString(R.string.TranscribeProviderWorkersAI))));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.Markdown)));
-        items.add(UItem.asCheck(markdownEnableRow, LocaleController.getString(R.string.MarkdownEnableByDefault)).slug("markdownEnable").setChecked(!NekoConfig.disableMarkdownByDefault));
-        items.add(TextSettingsCellFactory.of(markdownParserRow, LocaleController.getString(R.string.MarkdownParser), NekoConfig.newMarkdownParser ? "Nekogram" : "Telegram").slug("markdownParser"));
-        if (NekoConfig.newMarkdownParser) {
-            items.add(UItem.asCheck(markdownParseLinksRow, LocaleController.getString(R.string.MarkdownParseLinks)).slug("markdownParseLinks").setChecked(NekoConfig.markdownParseLinks));
+        items.add(UItem.asCheck(markdownEnableRow, LocaleController.getString(R.string.MarkdownEnableByDefault)).slug("markdownEnable").setChecked(!UsefulConfig.disableMarkdownByDefault));
+        items.add(TextSettingsCellFactory.of(markdownParserRow, LocaleController.getString(R.string.MarkdownParser), UsefulConfig.newMarkdownParser ? "Nekogram" : "Telegram").slug("markdownParser"));
+        if (UsefulConfig.newMarkdownParser) {
+            items.add(UItem.asCheck(markdownParseLinksRow, LocaleController.getString(R.string.MarkdownParseLinks)).slug("markdownParseLinks").setChecked(UsefulConfig.markdownParseLinks));
         }
-        items.add(UItem.asShadow(markdown2Row, TextUtils.expandTemplate(EntitiesHelper.parseMarkdown(NekoConfig.newMarkdownParser && NekoConfig.markdownParseLinks ? LocaleController.getString(R.string.MarkdownAbout) : LocaleController.getString(R.string.MarkdownAbout2)), "**", "__", "~~", "`", "||", "[", "](", ")")));
+        items.add(UItem.asShadow(markdown2Row, TextUtils.expandTemplate(EntitiesHelper.parseMarkdown(UsefulConfig.newMarkdownParser && UsefulConfig.markdownParseLinks ? LocaleController.getString(R.string.MarkdownAbout) : LocaleController.getString(R.string.MarkdownAbout2)), "**", "__", "~~", "`", "||", "[", "](", ")")));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.SharedMediaTab2)));
         if (VoiceEnhancementsHelper.isAvailable()) {
-            items.add(UItem.asCheck(voiceEnhancementsRow, LocaleController.getString(R.string.VoiceEnhancements), LocaleController.getString(R.string.VoiceEnhancementsAbout)).slug("voiceEnhancements").setChecked(NekoConfig.voiceEnhancements));
+            items.add(UItem.asCheck(voiceEnhancementsRow, LocaleController.getString(R.string.VoiceEnhancements), LocaleController.getString(R.string.VoiceEnhancementsAbout)).slug("voiceEnhancements").setChecked(UsefulConfig.voiceEnhancements));
         }
-        items.add(UItem.asCheck(confirmAVRow, LocaleController.getString(R.string.ConfirmAVMessage)).slug("confirmAV").setChecked(NekoConfig.confirmAVMessage));
-        items.add(UItem.asCheck(disableProximityEventsRow, LocaleController.getString(R.string.DisableProximityEvents)).slug("disableProximityEvents").setChecked(NekoConfig.disableProximityEvents));
-        items.add(UItem.asCheck(disableVoiceMessageAutoPlayRow, LocaleController.getString(R.string.DisableVoiceMessagesAutoPlay)).slug("disableVoiceMessageAutoPlay").setChecked(NekoConfig.disableVoiceMessageAutoPlay));
-        items.add(UItem.asCheck(unmuteVideosWithVolumeButtonsRow, LocaleController.getString(R.string.UnmuteVideosWithVolumeButtons)).slug("unmuteVideosWithVolumeButtons").setChecked(NekoConfig.unmuteVideosWithVolumeButtons));
-        items.add(UItem.asCheck(autoPauseVideoRow, LocaleController.getString(R.string.AutoPauseVideo), LocaleController.getString(R.string.AutoPauseVideoAbout)).slug("autoPauseVideo").setChecked(NekoConfig.autoPauseVideo));
-        items.add(UItem.asCheck(preferOriginalQualityRow, LocaleController.getString(R.string.PreferOriginalQuality), LocaleController.getString(R.string.PreferOriginalQualityDesc)).slug("preferOriginalQuality").setChecked(NekoConfig.preferOriginalQuality));
-        items.add(TextSettingsCellFactory.of(cameraInVideoMessagesRow, LocaleController.getString(R.string.CameraInVideoMessages), switch (NekoConfig.cameraInVideoMessages) {
-            case NekoConfig.CAMERA_ASK -> LocaleController.getString(R.string.AskCamera);
-            case NekoConfig.CAMERA_REAR -> LocaleController.getString(R.string.RearCamera);
-            case NekoConfig.CAMERA_FRONT -> LocaleController.getString(R.string.FrontCamera);
+        items.add(UItem.asCheck(confirmAVRow, LocaleController.getString(R.string.ConfirmAVMessage)).slug("confirmAV").setChecked(UsefulConfig.confirmAVMessage));
+        items.add(UItem.asCheck(disableProximityEventsRow, LocaleController.getString(R.string.DisableProximityEvents)).slug("disableProximityEvents").setChecked(UsefulConfig.disableProximityEvents));
+        items.add(UItem.asCheck(disableVoiceMessageAutoPlayRow, LocaleController.getString(R.string.DisableVoiceMessagesAutoPlay)).slug("disableVoiceMessageAutoPlay").setChecked(UsefulConfig.disableVoiceMessageAutoPlay));
+        items.add(UItem.asCheck(unmuteVideosWithVolumeButtonsRow, LocaleController.getString(R.string.UnmuteVideosWithVolumeButtons)).slug("unmuteVideosWithVolumeButtons").setChecked(UsefulConfig.unmuteVideosWithVolumeButtons));
+        items.add(UItem.asCheck(autoPauseVideoRow, LocaleController.getString(R.string.AutoPauseVideo), LocaleController.getString(R.string.AutoPauseVideoAbout)).slug("autoPauseVideo").setChecked(UsefulConfig.autoPauseVideo));
+        items.add(UItem.asCheck(preferOriginalQualityRow, LocaleController.getString(R.string.PreferOriginalQuality), LocaleController.getString(R.string.PreferOriginalQualityDesc)).slug("preferOriginalQuality").setChecked(UsefulConfig.preferOriginalQuality));
+        items.add(TextSettingsCellFactory.of(cameraInVideoMessagesRow, LocaleController.getString(R.string.CameraInVideoMessages), switch (UsefulConfig.cameraInVideoMessages) {
+            case UsefulConfig.CAMERA_ASK -> LocaleController.getString(R.string.AskCamera);
+            case UsefulConfig.CAMERA_REAR -> LocaleController.getString(R.string.RearCamera);
+            case UsefulConfig.CAMERA_FRONT -> LocaleController.getString(R.string.FrontCamera);
             default -> LocaleController.getString(R.string.LastUsedCamera);
         }).slug("cameraInVideoMessages"));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.MessageMenu)));
-        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 1, LocaleController.getString(R.string.DeleteDownloadedFile)).slug("showDeleteDownloadedFile").setChecked(NekoConfig.showDeleteDownloadedFile));
-        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 2, LocaleController.getString(R.string.NoQuoteForward)).slug("showNoQuoteForward").setChecked(NekoConfig.showNoQuoteForward));
-        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 3, LocaleController.getString(R.string.AddToSavedMessages)).slug("showAddToSavedMessages").setChecked(NekoConfig.showAddToSavedMessages));
-        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 4, LocaleController.getString(R.string.Repeat)).slug("showRepeat").setChecked(NekoConfig.showRepeat));
-        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 5, LocaleController.getString(R.string.TranslateMessage)).slug("showTranslate").setChecked(NekoConfig.showTranslate));
-        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 6, LocaleController.getString(R.string.ReportChat)).slug("showReport").setChecked(NekoConfig.showReport));
-        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 7, LocaleController.getString(R.string.MessageDetails)).slug("showMessageDetails").setChecked(NekoConfig.showMessageDetails));
-        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 8, LocaleController.getString(R.string.CopyPhoto)).slug("showCopyPhoto").setChecked(NekoConfig.showCopyPhoto));
-        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 9, LocaleController.getString(R.string.SetReminder)).slug("showSetReminder").setChecked(NekoConfig.showSetReminder));
-        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 10, LocaleController.getString(R.string.QrCode)).slug("showQrCode").setChecked(NekoConfig.showQrCode));
-        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 11, LocaleController.getString(R.string.OpenInExternalApp)).slug("showOpenIn").setChecked(NekoConfig.showOpenIn));
+        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 1, LocaleController.getString(R.string.DeleteDownloadedFile)).slug("showDeleteDownloadedFile").setChecked(UsefulConfig.showDeleteDownloadedFile));
+        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 2, LocaleController.getString(R.string.NoQuoteForward)).slug("showNoQuoteForward").setChecked(UsefulConfig.showNoQuoteForward));
+        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 3, LocaleController.getString(R.string.AddToSavedMessages)).slug("showAddToSavedMessages").setChecked(UsefulConfig.showAddToSavedMessages));
+        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 4, LocaleController.getString(R.string.Repeat)).slug("showRepeat").setChecked(UsefulConfig.showRepeat));
+        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 5, LocaleController.getString(R.string.TranslateMessage)).slug("showTranslate").setChecked(UsefulConfig.showTranslate));
+        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 6, LocaleController.getString(R.string.ReportChat)).slug("showReport").setChecked(UsefulConfig.showReport));
+        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 7, LocaleController.getString(R.string.MessageDetails)).slug("showMessageDetails").setChecked(UsefulConfig.showMessageDetails));
+        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 8, LocaleController.getString(R.string.CopyPhoto)).slug("showCopyPhoto").setChecked(UsefulConfig.showCopyPhoto));
+        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 9, LocaleController.getString(R.string.SetReminder)).slug("showSetReminder").setChecked(UsefulConfig.showSetReminder));
+        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 10, LocaleController.getString(R.string.QrCode)).slug("showQrCode").setChecked(UsefulConfig.showQrCode));
+        items.add(TextCheckbox2CellFactory.of(messageMenuRow + 11, LocaleController.getString(R.string.OpenInExternalApp)).slug("showOpenIn").setChecked(UsefulConfig.showOpenIn));
         items.add(UItem.asShadow(null));
     }
 
@@ -178,88 +178,88 @@ public class NekoChatSettingsActivity extends BaseUsefulSettingsActivity {
     protected void onItemClick(UItem item, View view, int position, float x, float y) {
         var id = item.id;
         if (id == ignoreBlockedRow) {
-            NekoConfig.toggleIgnoreBlocked();
+            UsefulConfig.toggleIgnoreBlocked();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.ignoreBlocked);
+                ((TextCheckCell) view).setChecked(UsefulConfig.ignoreBlocked);
             }
         } else if (id == hideKeyboardOnChatScrollRow) {
-            NekoConfig.toggleHideKeyboardOnChatScroll();
+            UsefulConfig.toggleHideKeyboardOnChatScroll();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.hideKeyboardOnChatScroll);
+                ((TextCheckCell) view).setChecked(UsefulConfig.hideKeyboardOnChatScroll);
             }
         } else if (id == cameraInVideoMessagesRow) {
             ArrayList<String> arrayList = new ArrayList<>();
             ArrayList<Integer> types = new ArrayList<>();
             arrayList.add(LocaleController.getString(R.string.LastUsedCamera));
-            types.add(NekoConfig.CAMERA_LAST);
+            types.add(UsefulConfig.CAMERA_LAST);
             arrayList.add(LocaleController.getString(R.string.AskCamera));
-            types.add(NekoConfig.CAMERA_ASK);
+            types.add(UsefulConfig.CAMERA_ASK);
             arrayList.add(LocaleController.getString(R.string.RearCamera));
-            types.add(NekoConfig.CAMERA_REAR);
+            types.add(UsefulConfig.CAMERA_REAR);
             arrayList.add(LocaleController.getString(R.string.FrontCamera));
-            types.add(NekoConfig.CAMERA_FRONT);
-            showPopup(arrayList, types.indexOf(NekoConfig.cameraInVideoMessages), item, view, i -> {
-                NekoConfig.setCameraInVideoMessages(types.get(i));
+            types.add(UsefulConfig.CAMERA_FRONT);
+            showPopup(arrayList, types.indexOf(UsefulConfig.cameraInVideoMessages), item, view, i -> {
+                UsefulConfig.setCameraInVideoMessages(types.get(i));
                 listView.adapter.notifyItemChanged(position, PARTIAL);
             });
         } else if (id == confirmAVRow) {
-            NekoConfig.toggleConfirmAVMessage();
+            UsefulConfig.toggleConfirmAVMessage();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.confirmAVMessage);
+                ((TextCheckCell) view).setChecked(UsefulConfig.confirmAVMessage);
             }
         } else if (id == disableProximityEventsRow) {
-            NekoConfig.toggleDisableProximityEvents();
+            UsefulConfig.toggleDisableProximityEvents();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.disableProximityEvents);
+                ((TextCheckCell) view).setChecked(UsefulConfig.disableProximityEvents);
             }
             showRestartBulletin();
         } else if (id == tryToOpenAllLinksInIVRow) {
-            NekoConfig.toggleTryToOpenAllLinksInIV();
+            UsefulConfig.toggleTryToOpenAllLinksInIV();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.tryToOpenAllLinksInIV);
+                ((TextCheckCell) view).setChecked(UsefulConfig.tryToOpenAllLinksInIV);
             }
         } else if (id == autoPauseVideoRow) {
-            NekoConfig.toggleAutoPauseVideo();
+            UsefulConfig.toggleAutoPauseVideo();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.autoPauseVideo);
+                ((TextCheckCell) view).setChecked(UsefulConfig.autoPauseVideo);
             }
         } else if (id == disableJumpToNextRow) {
-            NekoConfig.toggleDisableJumpToNextChannel();
+            UsefulConfig.toggleDisableJumpToNextChannel();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.disableJumpToNextChannel);
+                ((TextCheckCell) view).setChecked(UsefulConfig.disableJumpToNextChannel);
             }
         } else if (id == disableGreetingStickerRow) {
-            NekoConfig.toggleDisableGreetingSticker();
+            UsefulConfig.toggleDisableGreetingSticker();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.disableGreetingSticker);
+                ((TextCheckCell) view).setChecked(UsefulConfig.disableGreetingSticker);
             }
         } else if (id == disableVoiceMessageAutoPlayRow) {
-            NekoConfig.toggleDisableVoiceMessageAutoPlay();
+            UsefulConfig.toggleDisableVoiceMessageAutoPlay();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.disableVoiceMessageAutoPlay);
+                ((TextCheckCell) view).setChecked(UsefulConfig.disableVoiceMessageAutoPlay);
             }
         } else if (id == unmuteVideosWithVolumeButtonsRow) {
-            NekoConfig.toggleUnmuteVideosWithVolumeButtons();
+            UsefulConfig.toggleUnmuteVideosWithVolumeButtons();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.unmuteVideosWithVolumeButtons);
+                ((TextCheckCell) view).setChecked(UsefulConfig.unmuteVideosWithVolumeButtons);
             }
         } else if (id == doubleTapActionRow) {
             ArrayList<String> arrayList = new ArrayList<>();
             ArrayList<Integer> types = new ArrayList<>();
             arrayList.add(LocaleController.getString(R.string.Disable));
-            types.add(NekoConfig.DOUBLE_TAP_ACTION_NONE);
+            types.add(UsefulConfig.DOUBLE_TAP_ACTION_NONE);
             arrayList.add(LocaleController.getString(R.string.Reactions));
-            types.add(NekoConfig.DOUBLE_TAP_ACTION_REACTION);
+            types.add(UsefulConfig.DOUBLE_TAP_ACTION_REACTION);
             arrayList.add(LocaleController.getString(R.string.TranslateMessage));
-            types.add(NekoConfig.DOUBLE_TAP_ACTION_TRANSLATE);
+            types.add(UsefulConfig.DOUBLE_TAP_ACTION_TRANSLATE);
             arrayList.add(LocaleController.getString(R.string.Reply));
-            types.add(NekoConfig.DOUBLE_TAP_ACTION_REPLY);
+            types.add(UsefulConfig.DOUBLE_TAP_ACTION_REPLY);
             arrayList.add(LocaleController.getString(R.string.AddToSavedMessages));
-            types.add(NekoConfig.DOUBLE_TAP_ACTION_SAVE);
+            types.add(UsefulConfig.DOUBLE_TAP_ACTION_SAVE);
             arrayList.add(LocaleController.getString(R.string.Repeat));
-            types.add(NekoConfig.DOUBLE_TAP_ACTION_REPEAT);
+            types.add(UsefulConfig.DOUBLE_TAP_ACTION_REPEAT);
             arrayList.add(LocaleController.getString(R.string.Edit));
-            types.add(NekoConfig.DOUBLE_TAP_ACTION_EDIT);
+            types.add(UsefulConfig.DOUBLE_TAP_ACTION_EDIT);
 
             var context = getParentActivity();
             var builder = new AlertDialog.Builder(context, resourcesProvider);
@@ -289,25 +289,25 @@ public class NekoChatSettingsActivity extends BaseUsefulSettingsActivity {
                     var cell = new RadioColorCell(context, resourcesProvider);
                     cell.setPadding(AndroidUtilities.dp(4), 0, AndroidUtilities.dp(4), 0);
                     cell.setTag(a);
-                    cell.setTextAndValue(arrayList.get(a), a == types.indexOf(out ? NekoConfig.doubleTapOutAction : NekoConfig.doubleTapInAction));
+                    cell.setTextAndValue(arrayList.get(a), a == types.indexOf(out ? UsefulConfig.doubleTapOutAction : UsefulConfig.doubleTapInAction));
                     cell.setBackground(Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), out ? AndroidUtilities.dp(6) : 0, out ? 0 : AndroidUtilities.dp(6), out ? 0 : AndroidUtilities.dp(6), out ? AndroidUtilities.dp(6) : 0));
                     layout.addView(cell);
                     cell.setOnClickListener(v -> {
                         var which = (Integer) v.getTag();
-                        var old = out ? NekoConfig.doubleTapOutAction : NekoConfig.doubleTapInAction;
+                        var old = out ? UsefulConfig.doubleTapOutAction : UsefulConfig.doubleTapInAction;
                         if (types.get(which) == old) {
                             return;
                         }
                         if (out) {
-                            NekoConfig.setDoubleTapOutAction(types.get(which));
+                            UsefulConfig.setDoubleTapOutAction(types.get(which));
                         } else {
-                            NekoConfig.setDoubleTapInAction(types.get(which));
+                            UsefulConfig.setDoubleTapInAction(types.get(which));
                         }
                         ((RadioColorCell) layout.getChildAt(types.indexOf(old))).setChecked(false, true);
                         cell.setChecked(true, true);
-                        item.textValue = NekoConfig.doubleTapInAction == NekoConfig.doubleTapOutAction ?
-                                getDoubleTapActionText(NekoConfig.doubleTapInAction) :
-                                getDoubleTapActionText(NekoConfig.doubleTapInAction) + ", " + getDoubleTapActionText(NekoConfig.doubleTapOutAction);
+                        item.textValue = UsefulConfig.doubleTapInAction == UsefulConfig.doubleTapOutAction ?
+                                getDoubleTapActionText(UsefulConfig.doubleTapInAction) :
+                                getDoubleTapActionText(UsefulConfig.doubleTapInAction) + ", " + getDoubleTapActionText(UsefulConfig.doubleTapOutAction);
                         listView.adapter.notifyItemChanged(position, PARTIAL);
                     });
                 }
@@ -317,51 +317,51 @@ public class NekoChatSettingsActivity extends BaseUsefulSettingsActivity {
             builder.setNegativeButton(LocaleController.getString(R.string.OK), null);
             builder.show();
         } else if (id == markdownEnableRow) {
-            NekoConfig.toggleDisableMarkdownByDefault();
+            UsefulConfig.toggleDisableMarkdownByDefault();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(!NekoConfig.disableMarkdownByDefault);
+                ((TextCheckCell) view).setChecked(!UsefulConfig.disableMarkdownByDefault);
             }
         } else if (id > messageMenuRow) {
             TextCheckbox2Cell cell = ((TextCheckbox2Cell) view);
             int menuPosition = id - messageMenuRow - 1;
             if (menuPosition == 0) {
-                NekoConfig.toggleShowDeleteDownloadedFile();
-                cell.setChecked(NekoConfig.showDeleteDownloadedFile);
+                UsefulConfig.toggleShowDeleteDownloadedFile();
+                cell.setChecked(UsefulConfig.showDeleteDownloadedFile);
             } else if (menuPosition == 1) {
-                NekoConfig.toggleShowNoQuoteForward();
-                cell.setChecked(NekoConfig.showNoQuoteForward);
+                UsefulConfig.toggleShowNoQuoteForward();
+                cell.setChecked(UsefulConfig.showNoQuoteForward);
             } else if (menuPosition == 2) {
-                NekoConfig.toggleShowAddToSavedMessages();
-                cell.setChecked(NekoConfig.showAddToSavedMessages);
+                UsefulConfig.toggleShowAddToSavedMessages();
+                cell.setChecked(UsefulConfig.showAddToSavedMessages);
             } else if (menuPosition == 3) {
-                NekoConfig.toggleShowRepeat();
-                cell.setChecked(NekoConfig.showRepeat);
+                UsefulConfig.toggleShowRepeat();
+                cell.setChecked(UsefulConfig.showRepeat);
             } else if (menuPosition == 4) {
-                NekoConfig.toggleShowTranslate();
-                cell.setChecked(NekoConfig.showTranslate);
+                UsefulConfig.toggleShowTranslate();
+                cell.setChecked(UsefulConfig.showTranslate);
             } else if (menuPosition == 5) {
-                NekoConfig.toggleShowReport();
-                cell.setChecked(NekoConfig.showReport);
+                UsefulConfig.toggleShowReport();
+                cell.setChecked(UsefulConfig.showReport);
             } else if (menuPosition == 6) {
-                NekoConfig.toggleShowMessageDetails();
-                cell.setChecked(NekoConfig.showMessageDetails);
+                UsefulConfig.toggleShowMessageDetails();
+                cell.setChecked(UsefulConfig.showMessageDetails);
             } else if (menuPosition == 7) {
-                NekoConfig.toggleShowCopyPhoto();
-                cell.setChecked(NekoConfig.showCopyPhoto);
+                UsefulConfig.toggleShowCopyPhoto();
+                cell.setChecked(UsefulConfig.showCopyPhoto);
             } else if (menuPosition == 8) {
-                NekoConfig.toggleShowSetReminder();
-                cell.setChecked(NekoConfig.showSetReminder);
+                UsefulConfig.toggleShowSetReminder();
+                cell.setChecked(UsefulConfig.showSetReminder);
             } else if (menuPosition == 9) {
-                NekoConfig.toggleShowQrCode();
-                cell.setChecked(NekoConfig.showQrCode);
+                UsefulConfig.toggleShowQrCode();
+                cell.setChecked(UsefulConfig.showQrCode);
             } else if (menuPosition == 10) {
-                NekoConfig.toggleShowOpenIn();
-                cell.setChecked(NekoConfig.showOpenIn);
+                UsefulConfig.toggleShowOpenIn();
+                cell.setChecked(UsefulConfig.showOpenIn);
             }
         } else if (id == voiceEnhancementsRow) {
-            NekoConfig.toggleVoiceEnhancements();
+            UsefulConfig.toggleVoiceEnhancements();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.voiceEnhancements);
+                ((TextCheckCell) view).setChecked(UsefulConfig.voiceEnhancements);
             }
         } else if (id == maxRecentStickersRow) {
             int[] counts = {20, 30, 40, 50, 80, 100, 120, 150, 180, 200};
@@ -371,25 +371,25 @@ public class NekoChatSettingsActivity extends BaseUsefulSettingsActivity {
                     types.add(String.valueOf(count));
                 }
             }
-            showPopup(types, types.indexOf(String.valueOf(NekoConfig.maxRecentStickers)), item, view, i -> {
-                NekoConfig.setMaxRecentStickers(Integer.parseInt(types.get(i)));
+            showPopup(types, types.indexOf(String.valueOf(UsefulConfig.maxRecentStickers)), item, view, i -> {
+                UsefulConfig.setMaxRecentStickers(Integer.parseInt(types.get(i)));
                 listView.adapter.notifyItemChanged(position, PARTIAL);
             });
         } else if (id == hideTimeOnStickerRow) {
-            NekoConfig.toggleHideTimeOnSticker();
+            UsefulConfig.toggleHideTimeOnSticker();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.hideTimeOnSticker);
+                ((TextCheckCell) view).setChecked(UsefulConfig.hideTimeOnSticker);
             }
             updateStickerCell();
         } else if (id == markdownParserRow) {
             ArrayList<String> arrayList = new ArrayList<>();
             arrayList.add("Nekogram");
             arrayList.add("Telegram");
-            boolean oldParser = NekoConfig.newMarkdownParser;
-            showPopup(arrayList, NekoConfig.newMarkdownParser ? 0 : 1, item, view, i -> {
-                NekoConfig.setNewMarkdownParser(i == 0);
+            boolean oldParser = UsefulConfig.newMarkdownParser;
+            showPopup(arrayList, UsefulConfig.newMarkdownParser ? 0 : 1, item, view, i -> {
+                UsefulConfig.setNewMarkdownParser(i == 0);
                 listView.adapter.notifyItemChanged(position, PARTIAL);
-                if (oldParser != NekoConfig.newMarkdownParser) {
+                if (oldParser != UsefulConfig.newMarkdownParser) {
                     if (oldParser) {
                         notifyItemRemoved(markdownParseLinksRow);
                         updateRows();
@@ -401,51 +401,51 @@ public class NekoChatSettingsActivity extends BaseUsefulSettingsActivity {
                 }
             });
         } else if (id == markdownParseLinksRow) {
-            NekoConfig.toggleMarkdownParseLinks();
+            UsefulConfig.toggleMarkdownParseLinks();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.markdownParseLinks);
+                ((TextCheckCell) view).setChecked(UsefulConfig.markdownParseLinks);
             }
             notifyItemChanged(markdown2Row);
         } else if (id == quickForwardRow) {
-            NekoConfig.toggleQuickForward();
+            UsefulConfig.toggleQuickForward();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.quickForward);
+                ((TextCheckCell) view).setChecked(UsefulConfig.quickForward);
             }
         } else if (id == reducedColorsRow) {
-            NekoConfig.toggleReducedColors();
+            UsefulConfig.toggleReducedColors();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.reducedColors);
+                ((TextCheckCell) view).setChecked(UsefulConfig.reducedColors);
             }
             updateStickerCell();
         } else if (id == showTimeHintRow) {
-            NekoConfig.toggleShowTimeHint();
+            UsefulConfig.toggleShowTimeHint();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.showTimeHint);
+                ((TextCheckCell) view).setChecked(UsefulConfig.showTimeHint);
             }
         } else if (id == transcribeProviderRow) {
             ArrayList<String> arrayList = new ArrayList<>();
             ArrayList<Integer> types = new ArrayList<>();
             arrayList.add(LocaleController.getString(R.string.TranscribeProviderAuto));
-            types.add(NekoConfig.TRANSCRIBE_AUTO);
+            types.add(UsefulConfig.TRANSCRIBE_AUTO);
             arrayList.add("Telegram");
-            types.add(NekoConfig.TRANSCRIBE_PREMIUM);
+            types.add(UsefulConfig.TRANSCRIBE_PREMIUM);
             arrayList.add(LocaleController.getString(R.string.TranscribeProviderWorkersAI));
-            types.add(NekoConfig.TRANSCRIBE_WORKERSAI);
-            showPopup(arrayList, types.indexOf(NekoConfig.transcribeProvider), item, view, i -> {
-                NekoConfig.setTranscribeProvider(types.get(i));
+            types.add(UsefulConfig.TRANSCRIBE_WORKERSAI);
+            showPopup(arrayList, types.indexOf(UsefulConfig.transcribeProvider), item, view, i -> {
+                UsefulConfig.setTranscribeProvider(types.get(i));
                 listView.adapter.notifyItemChanged(position, PARTIAL);
             });
         } else if (id == cfCredentialsRow) {
             WhisperHelper.showCfCredentialsDialog(this);
         } else if (id == preferOriginalQualityRow) {
-            NekoConfig.togglePreferOriginalQuality();
+            UsefulConfig.togglePreferOriginalQuality();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.preferOriginalQuality);
+                ((TextCheckCell) view).setChecked(UsefulConfig.preferOriginalQuality);
             }
         } else if (id == hideChannelBottomButtonsRow) {
-            NekoConfig.toggleHideChannelBottomButtons();
+            UsefulConfig.toggleHideChannelBottomButtons();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.hideChannelBottomButtons);
+                ((TextCheckCell) view).setChecked(UsefulConfig.hideChannelBottomButtons);
             }
         }
     }

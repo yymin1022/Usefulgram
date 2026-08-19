@@ -41,10 +41,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.helpers.EmojiHelper;
 
-public class NekoEmojiSettingsActivity extends BaseUsefulSettingsActivity implements ChatAttachAlertDocumentLayout.DocumentSelectActivityDelegate {
+public class UsefulEmojiSettingsActivity extends BaseUsefulSettingsActivity implements ChatAttachAlertDocumentLayout.DocumentSelectActivityDelegate {
 
     private static final int menu_delete = 0;
     private static final int menu_share = 1;
@@ -96,15 +96,15 @@ public class NekoEmojiSettingsActivity extends BaseUsefulSettingsActivity implem
         updatePacks();
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.General)));
-        items.add(UItem.asCheck(useSystemEmojiRow, LocaleController.getString(R.string.EmojiUseDefault)).setChecked(NekoConfig.useSystemEmoji).slug("useSystemEmoji"));
+        items.add(UItem.asCheck(useSystemEmojiRow, LocaleController.getString(R.string.EmojiUseDefault)).setChecked(UsefulConfig.useSystemEmoji).slug("useSystemEmoji"));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.EmojiSets)));
         var selectedPackId = EmojiHelper.getInstance().getSelectedEmojiPackId();
-        items.add(EmojiSetCellFactory.of(appleRow, EmojiHelper.DEFAULT_PACK, EmojiHelper.DEFAULT_PACK.getPackId().equals(selectedPackId) && !NekoConfig.useSystemEmoji, false));
+        items.add(EmojiSetCellFactory.of(appleRow, EmojiHelper.DEFAULT_PACK, EmojiHelper.DEFAULT_PACK.getPackId().equals(selectedPackId) && !UsefulConfig.useSystemEmoji, false));
         for (int i = 0, size = emojiPacks.size(); i < size; i++) {
             EmojiHelper.EmojiPack pack = emojiPacks.get(i);
-            items.add(EmojiSetCellFactory.of(emojiStartRow + i, pack, pack.getPackId().equals(selectedPackId) && !NekoConfig.useSystemEmoji, false));
+            items.add(EmojiSetCellFactory.of(emojiStartRow + i, pack, pack.getPackId().equals(selectedPackId) && !UsefulConfig.useSystemEmoji, false));
         }
         var drawable1 = getParentActivity().getDrawable(R.drawable.poll_add_circle);
         var drawable2 = getParentActivity().getDrawable(R.drawable.poll_add_plus);
@@ -119,9 +119,9 @@ public class NekoEmojiSettingsActivity extends BaseUsefulSettingsActivity implem
     protected void onItemClick(UItem item, View view, int position, float x, float y) {
         var id = item.id;
         if (id == useSystemEmojiRow) {
-            NekoConfig.toggleUseSystemEmoji();
+            UsefulConfig.toggleUseSystemEmoji();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.useSystemEmoji);
+                ((TextCheckCell) view).setChecked(UsefulConfig.useSystemEmoji);
             }
             EmojiHelper.reloadEmoji();
             updateEmojiSets();
@@ -158,11 +158,11 @@ public class NekoEmojiSettingsActivity extends BaseUsefulSettingsActivity implem
     private void updateEmojiSets() {
         var selectedPackId = EmojiHelper.getInstance().getSelectedEmojiPackId();
         var appleItem = listView.findItemByItemId(appleRow);
-        appleItem.checked = !hasSelected() && EmojiHelper.DEFAULT_PACK.getPackId().equals(selectedPackId) && !NekoConfig.useSystemEmoji;
+        appleItem.checked = !hasSelected() && EmojiHelper.DEFAULT_PACK.getPackId().equals(selectedPackId) && !UsefulConfig.useSystemEmoji;
         for (int i = 0, size = emojiPacks.size(); i < size; i++) {
             EmojiHelper.EmojiPack pack = emojiPacks.get(i);
             var item = listView.findItemByItemId(emojiStartRow + i);
-            item.checked = !hasSelected() && pack.getPackId().equals(selectedPackId) && !NekoConfig.useSystemEmoji;
+            item.checked = !hasSelected() && pack.getPackId().equals(selectedPackId) && !UsefulConfig.useSystemEmoji;
             item.object2 = selectedItems.get(item.id, false);
         }
         listView.adapter.notifyItemRangeChanged(listView.findPositionByItemId(appleRow), emojiPacks.size() + 1, PARTIAL);

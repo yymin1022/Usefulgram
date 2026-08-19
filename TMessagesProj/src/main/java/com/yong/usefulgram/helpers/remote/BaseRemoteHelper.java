@@ -26,7 +26,7 @@ import java.util.Collections;
 import java.util.List;
 
 import com.yong.usefulgram.Extra;
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.helpers.InlineBotHelper;
 
 public abstract class BaseRemoteHelper {
@@ -67,7 +67,7 @@ public abstract class BaseRemoteHelper {
                 " " +
                 LocaleController.getSystemLocaleStringIso639() +
                 " " +
-                NekoConfig.userMcc +
+                UsefulConfig.userMcc +
                 " " +
                 SharedConfig.pushString;
     }

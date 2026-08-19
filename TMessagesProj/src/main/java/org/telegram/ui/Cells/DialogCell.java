@@ -151,7 +151,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Stack;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.accessibility.AccConfig;
 import com.yong.usefulgram.helpers.MessageFilterHelper;
 import me.vkryl.android.animator.BoolAnimator;
@@ -3060,7 +3060,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     }
 
     private CharSequence addSenderAvatar(CharSequence messageNameString, MessageObject message) {
-        if (NekoConfig.miniSenderAvatar && !TextUtils.isEmpty(messageNameString)) {
+        if (UsefulConfig.miniSenderAvatar && !TextUtils.isEmpty(messageNameString)) {
             var fromChatId = message.getFromChatId();
             if (fromChatId != UserConfig.getInstance(currentAccount).getClientUserId()) {
                 var builder = new SpannableStringBuilder("\u200B ");
@@ -5819,7 +5819,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     }
 
     public void updateMessageThumbs() {
-        if (message == null || !NekoConfig.mediaPreview) {
+        if (message == null || !UsefulConfig.mediaPreview) {
             return;
         }
         String restrictionReason = MessagesController.getInstance(message.currentAccount).getRestrictionReason(message.messageOwner.restriction_reason);

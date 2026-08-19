@@ -341,7 +341,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.forward.ForwardItem;
 import com.yong.usefulgram.helpers.LensHelper;
 import com.yong.usefulgram.helpers.MessageHelper;
@@ -5330,7 +5330,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                         msgs.add(currentMessageObject);
                     }
 
-                    if ((isChannel || NekoConfig.quickForward) && msgs.size() <= 1) {
+                    if ((isChannel || UsefulConfig.quickForward) && msgs.size() <= 1) {
                         showShareAlert(msgs, id == gallery_menu_send_noquote, id == gallery_menu_send_nocaption);
                     } else if (msgs.size() > 1) {
                         boolean photos = true;
@@ -19126,12 +19126,12 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
     private boolean allowLoopingOnPause() {
-        return !NekoConfig.autoPauseVideo || AndroidUtilities.isInPictureInPictureMode(parentActivity);
+        return !UsefulConfig.autoPauseVideo || AndroidUtilities.isInPictureInPictureMode(parentActivity);
     }
 
     public void onStop() {
         // the app went to the background without picture-in-picture: the video must not keep playing there
-        if (!NekoConfig.autoPauseVideo || AndroidUtilities.isInPictureInPictureMode(parentActivity)) {
+        if (!UsefulConfig.autoPauseVideo || AndroidUtilities.isInPictureInPictureMode(parentActivity)) {
             return;
         }
         // floating windows and split screen: some systems (e.g. MagicOS) stop the window once another one gets focus, though it stays on screen

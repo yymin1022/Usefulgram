@@ -26,12 +26,12 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 import com.yong.usefulgram.Extra;
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.helpers.AnalyticsHelper;
 import com.yong.usefulgram.helpers.SettingsHelper;
 import com.yong.usefulgram.helpers.remote.UpdateHelper;
 
-public class NekoExperimentalSettingsActivity extends BaseUsefulSettingsActivity {
+public class UsefulExperimentalSettingsActivity extends BaseUsefulSettingsActivity {
 
     private final int downloadSpeedBoostRow = rowId++;
     private final int localCustomEmojiRow = rowId++;
@@ -53,22 +53,22 @@ public class NekoExperimentalSettingsActivity extends BaseUsefulSettingsActivity
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         items.add(UItem.asHeader(LocaleController.getString(R.string.Experiment)));
         if (!MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get()) {
-            items.add(TextSettingsCellFactory.of(downloadSpeedBoostRow, LocaleController.getString(R.string.DownloadSpeedBoost), switch (NekoConfig.downloadSpeedBoost) {
-                case NekoConfig.BOOST_NONE ->
+            items.add(TextSettingsCellFactory.of(downloadSpeedBoostRow, LocaleController.getString(R.string.DownloadSpeedBoost), switch (UsefulConfig.downloadSpeedBoost) {
+                case UsefulConfig.BOOST_NONE ->
                         LocaleController.getString(R.string.DownloadSpeedBoostNone);
-                case NekoConfig.BOOST_EXTREME ->
+                case UsefulConfig.BOOST_EXTREME ->
                         LocaleController.getString(R.string.DownloadSpeedBoostExtreme);
                 default -> LocaleController.getString(R.string.DownloadSpeedBoostAverage);
             }).slug("downloadSpeedBoost"));
         }
-        items.add(UItem.asCheck(localCustomEmojiRow, LocaleController.getString(R.string.LocalCustomEmoji)).slug("localCustomEmoji").setChecked(NekoConfig.localCustomEmoji));
-        items.add(UItem.asCheck(autoInlineBotRow, LocaleController.getString(R.string.AutoInlineBot), LocaleController.getString(R.string.AutoInlineBotDesc)).slug("autoInlineBot").setChecked(NekoConfig.autoInlineBot));
-        items.add(UItem.asCheck(forceFontWeightFallbackRow, LocaleController.getString(R.string.ForceFontWeightFallback)).slug("forceFontWeightFallback").setChecked(NekoConfig.forceFontWeightFallback));
-        items.add(UItem.asCheck(mapDriftingFixRow, LocaleController.getString(R.string.MapDriftingFix)).slug("mapDriftingFix").setChecked(NekoConfig.mapDriftingFix));
+        items.add(UItem.asCheck(localCustomEmojiRow, LocaleController.getString(R.string.LocalCustomEmoji)).slug("localCustomEmoji").setChecked(UsefulConfig.localCustomEmoji));
+        items.add(UItem.asCheck(autoInlineBotRow, LocaleController.getString(R.string.AutoInlineBot), LocaleController.getString(R.string.AutoInlineBotDesc)).slug("autoInlineBot").setChecked(UsefulConfig.autoInlineBot));
+        items.add(UItem.asCheck(forceFontWeightFallbackRow, LocaleController.getString(R.string.ForceFontWeightFallback)).slug("forceFontWeightFallback").setChecked(UsefulConfig.forceFontWeightFallback));
+        items.add(UItem.asCheck(mapDriftingFixRow, LocaleController.getString(R.string.MapDriftingFix)).slug("mapDriftingFix").setChecked(UsefulConfig.mapDriftingFix));
         if (Extra.isDirectApp()) {
-            items.add(UItem.asCheck(contentRestrictionRow, LocaleController.getString(R.string.IgnoreContentRestriction)).slug("contentRestriction").setChecked(NekoConfig.ignoreContentRestriction));
+            items.add(UItem.asCheck(contentRestrictionRow, LocaleController.getString(R.string.IgnoreContentRestriction)).slug("contentRestriction").setChecked(UsefulConfig.ignoreContentRestriction));
         }
-        items.add(UItem.asCheck(showRPCErrorRow, LocaleController.getString(R.string.ShowRPCError), LocaleController.formatString(R.string.ShowRPCErrorException, "FILE_REFERENCE_EXPIRED")).slug("showRPCError").setChecked(NekoConfig.showRPCError));
+        items.add(UItem.asCheck(showRPCErrorRow, LocaleController.getString(R.string.ShowRPCError), LocaleController.formatString(R.string.ShowRPCErrorException, "FILE_REFERENCE_EXPIRED")).slug("showRPCError").setChecked(UsefulConfig.showRPCError));
         items.add(UItem.asShadow(null));
 
         if (getParentActivity() instanceof LaunchActivity) {
@@ -109,7 +109,7 @@ public class NekoExperimentalSettingsActivity extends BaseUsefulSettingsActivity
                     if (peer.channel_id != 0) {
                         TLRPC.Chat chat = getMessagesController().getChat(peer.channel_id);
                         if (!chat.broadcast) {
-                            getMessageHelper().deleteUserHistoryWithSearch(NekoExperimentalSettingsActivity.this, TLdialog.id);
+                            getMessageHelper().deleteUserHistoryWithSearch(UsefulExperimentalSettingsActivity.this, TLdialog.id);
                         }
                     }
                     if (peer.user_id != 0) {
@@ -165,26 +165,26 @@ public class NekoExperimentalSettingsActivity extends BaseUsefulSettingsActivity
             });
             showDialog(dialog);
         } else if (id == mapDriftingFixRow) {
-            NekoConfig.toggleMapDriftingFix();
+            UsefulConfig.toggleMapDriftingFix();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.mapDriftingFix);
+                ((TextCheckCell) view).setChecked(UsefulConfig.mapDriftingFix);
             }
         } else if (id == showRPCErrorRow) {
-            NekoConfig.toggleShowRPCError();
+            UsefulConfig.toggleShowRPCError();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.showRPCError);
+                ((TextCheckCell) view).setChecked(UsefulConfig.showRPCError);
             }
         } else if (id == downloadSpeedBoostRow) {
             ArrayList<String> arrayList = new ArrayList<>();
             ArrayList<Integer> types = new ArrayList<>();
             arrayList.add(LocaleController.getString(R.string.DownloadSpeedBoostNone));
-            types.add(NekoConfig.BOOST_NONE);
+            types.add(UsefulConfig.BOOST_NONE);
             arrayList.add(LocaleController.getString(R.string.DownloadSpeedBoostAverage));
-            types.add(NekoConfig.BOOST_AVERAGE);
+            types.add(UsefulConfig.BOOST_AVERAGE);
             arrayList.add(LocaleController.getString(R.string.DownloadSpeedBoostExtreme));
-            types.add(NekoConfig.BOOST_EXTREME);
-            showPopup(arrayList, types.indexOf(NekoConfig.downloadSpeedBoost), item, view, i -> {
-                NekoConfig.setDownloadSpeedBoost(types.get(i));
+            types.add(UsefulConfig.BOOST_EXTREME);
+            showPopup(arrayList, types.indexOf(UsefulConfig.downloadSpeedBoost), item, view, i -> {
+                UsefulConfig.setDownloadSpeedBoost(types.get(i));
                 listView.adapter.notifyItemChanged(position, PARTIAL);
             });
         } else if (id == sendBugReportRow) {
@@ -214,9 +214,9 @@ public class NekoExperimentalSettingsActivity extends BaseUsefulSettingsActivity
             showDialog(dialog);
             dialog.redPositive();
         } else if (id == contentRestrictionRow) {
-            NekoConfig.toggleIgnoreContentRestriction();
+            UsefulConfig.toggleIgnoreContentRestriction();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.ignoreContentRestriction);
+                ((TextCheckCell) view).setChecked(UsefulConfig.ignoreContentRestriction);
             }
         } else if (id == copyReportIdRow) {
             if (AnalyticsHelper.analyticsDisabled || !AnalyticsHelper.sendBugReport) {
@@ -224,14 +224,14 @@ public class NekoExperimentalSettingsActivity extends BaseUsefulSettingsActivity
             }
             SettingsHelper.copyReportId();
         } else if (id == autoInlineBotRow) {
-            NekoConfig.toggleAutoInlineBot();
+            UsefulConfig.toggleAutoInlineBot();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.autoInlineBot);
+                ((TextCheckCell) view).setChecked(UsefulConfig.autoInlineBot);
             }
         } else if (id == forceFontWeightFallbackRow) {
-            NekoConfig.toggleForceFontWeightFallback();
+            UsefulConfig.toggleForceFontWeightFallback();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.forceFontWeightFallback);
+                ((TextCheckCell) view).setChecked(UsefulConfig.forceFontWeightFallback);
             }
             showRestartBulletin();
         } else if (id == checkUpdateRow) {
@@ -247,9 +247,9 @@ public class NekoExperimentalSettingsActivity extends BaseUsefulSettingsActivity
                 listView.adapter.notifyItemChanged(position);
             }
         } else if (id == localCustomEmojiRow) {
-            NekoConfig.toggleLocalCustomEmoji();
+            UsefulConfig.toggleLocalCustomEmoji();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NekoConfig.localCustomEmoji);
+                ((TextCheckCell) view).setChecked(UsefulConfig.localCustomEmoji);
             }
         }
     }

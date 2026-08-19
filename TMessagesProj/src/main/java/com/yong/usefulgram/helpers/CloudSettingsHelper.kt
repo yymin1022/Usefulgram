@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.ThemeBind
 import org.telegram.ui.Components.Bulletin
 import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Components.LayoutHelper
-import com.yong.usefulgram.NekoConfig
+import com.yong.usefulgram.UsefulConfig
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.nio.charset.StandardCharsets
@@ -165,7 +165,7 @@ class CloudSettingsHelper {
         accountIndex: Int,
         callback: (success: Boolean, error: String?) -> Unit
     ) {
-        val rawConfig = NekoConfig.exportConfigs()
+        val rawConfig = UsefulConfig.exportConfigs()
         val compressed = encodeConfig(rawConfig)
         val payload = if (compressed.length < rawConfig.length) compressed else rawConfig
         val storageHelper = getCloudStorageHelper(accountIndex)
@@ -206,7 +206,7 @@ class CloudSettingsHelper {
             }
 
             try {
-                NekoConfig.importConfigs(config)
+                UsefulConfig.importConfigs(config)
                 val now = System.currentTimeMillis()
                 localSyncedDate = now
                 preferences.edit { putLong("updated_at", now) }

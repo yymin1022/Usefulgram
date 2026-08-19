@@ -285,7 +285,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import com.yong.usefulgram.BackButtonMenuRecent;
 import com.yong.usefulgram.folder.FolderIconHelper;
 import com.yong.usefulgram.forward.ForwardContext;
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.forward.SendItemOptions;
 import com.yong.usefulgram.helpers.AccountsHelper;
 import com.yong.usefulgram.helpers.PasscodeHelper;
@@ -2274,7 +2274,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                 ((DialogCell) view).startOutAnimation();
                                 parentPage.archivePullViewState = ARCHIVE_ITEM_STATE_SHOWED;
 
-                                if (NekoConfig.openArchiveOnPull) {
+                                if (UsefulConfig.openArchiveOnPull) {
                                     AndroidUtilities.runOnUIThread(() -> {
                                         // Open the folder.
                                         // Delay was taken from PullForegroundDrawable::startOutAnimation().
@@ -2911,8 +2911,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
 
         BirthdayController.getInstance(currentAccount).check();
-        additionNavigationBarHeight = hasMainTabs && !NekoConfig.hideBottomNavigationBar ? dp(MAIN_TABS_HEIGHT_WITH_MARGINS) : 0;
-        additionFloatingButtonOffset = hasMainTabs && !NekoConfig.hideBottomNavigationBar ? dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN) : 0;
+        additionNavigationBarHeight = hasMainTabs && !UsefulConfig.hideBottomNavigationBar ? dp(MAIN_TABS_HEIGHT_WITH_MARGINS) : 0;
+        additionFloatingButtonOffset = hasMainTabs && !UsefulConfig.hideBottomNavigationBar ? dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN) : 0;
 
         return true;
     }
@@ -3147,8 +3147,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
     @Override
     public View createView(final Context context) {
-        additionNavigationBarHeight = hasMainTabs && !NekoConfig.hideBottomNavigationBar ? dp(MAIN_TABS_HEIGHT_WITH_MARGINS) : 0;
-        additionFloatingButtonOffset = hasMainTabs && !NekoConfig.hideBottomNavigationBar ? dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN) : 0;
+        additionNavigationBarHeight = hasMainTabs && !UsefulConfig.hideBottomNavigationBar ? dp(MAIN_TABS_HEIGHT_WITH_MARGINS) : 0;
+        additionFloatingButtonOffset = hasMainTabs && !UsefulConfig.hideBottomNavigationBar ? dp(DialogsActivity.MAIN_TABS_HEIGHT + DialogsActivity.MAIN_TABS_MARGIN) : 0;
         searching = false;
         searchWas = false;
         wasDrawn = false;
@@ -6813,7 +6813,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         int tabIndex = 0;
         ArrayList<MessagesController.DialogFilter> filters = getMessagesController().getDialogFilters();
         for (int i = 0; i < filters.size(); ++i) {
-            if (NekoConfig.hideAllTab && filters.get(i).isDefault()) {
+            if (UsefulConfig.hideAllTab && filters.get(i).isDefault()) {
                 continue;
             }
             if (filters.get(i).id == fid) {
@@ -6911,13 +6911,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 filterTabsView.removeTabs();
                 for (int a = 0, N = filters.size(); a < N; a++) {
                     if (filters.get(a).isDefault()) {
-                        if (!NekoConfig.hideAllTab) filterTabsView.addTab(a, 0, LocaleController.getString(R.string.FilterAllChats), FolderIconHelper.EMOTICON_ALL, null, false, true, filters.get(a).locked);
+                        if (!UsefulConfig.hideAllTab) filterTabsView.addTab(a, 0, LocaleController.getString(R.string.FilterAllChats), FolderIconHelper.EMOTICON_ALL, null, false, true, filters.get(a).locked);
                     } else {
                         final MessagesController.DialogFilter filter = filters.get(a);
                         filterTabsView.addTab(a, filter.localId, filter.name, filter.emoticon == null ? FolderIconHelper.EMOTICON_CUSTOM : filter.emoticon, filter.entities, filter.title_noanimate, false, filters.get(a).locked);
                     }
                 }
-                if (NekoConfig.hideAllTab && stableId <= 0) {
+                if (UsefulConfig.hideAllTab && stableId <= 0) {
                     id = filterTabsView.getFirstTabId();
                     updateCurrentTab = true;
                     viewPages[0].selectedType = id;
@@ -13712,7 +13712,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             });
         });
         io.addGap();
-        if (NekoConfig.hideBottomNavigationBar) {
+        if (UsefulConfig.hideBottomNavigationBar) {
             io.add(R.drawable.left_status_profile, getString(R.string.MyProfile), () -> {
                 Bundle args = new Bundle();
                 args.putLong("user_id", getUserConfig().getClientUserId());
@@ -13720,7 +13720,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 presentFragment(new ProfileActivity(args));
             });
         }
-        boolean hasArchive = NekoConfig.hideAllTab && getMessagesController().getDialogFilters().size() > 1 && getMessagesController().dialogs_dict.get(DialogObject.makeFolderDialogId(1)) != null;
+        boolean hasArchive = UsefulConfig.hideAllTab && getMessagesController().getDialogFilters().size() > 1 && getMessagesController().dialogs_dict.get(DialogObject.makeFolderDialogId(1)) != null;
         if (hasArchive) {
             io.add(R.drawable.msg_archive, getString(R.string.ArchivedChats), () -> {
                 Bundle args = new Bundle();
@@ -13734,7 +13734,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         io.add(R.drawable.msg_calls, getString(R.string.Calls), () -> {
             presentFragment(new CallLogActivity());
         });
-        if ((NekoConfig.hideNewsFromNav || NekoConfig.hideBottomNavigationBar) && getMessagesController().newsFeedAllowed()) {
+        if ((UsefulConfig.hideNewsFromNav || UsefulConfig.hideBottomNavigationBar) && getMessagesController().newsFeedAllowed()) {
             io.add(R.drawable.msg_news, getString(R.string.NewsTitle), () -> {
                 presentFragment(new NewsActivity(false));
             });
@@ -13782,12 +13782,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 }
             }
         }
-        if (NekoConfig.hideBottomNavigationBar || getMessagesController().callsTabShown()) {
+        if (UsefulConfig.hideBottomNavigationBar || getMessagesController().callsTabShown()) {
             io.add(R.drawable.msg_settings_old, getString(R.string.Settings), () -> {
                 presentFragment(new SettingsActivity());
             });
         }
-        if (NekoConfig.hideBottomNavigationBar) {
+        if (UsefulConfig.hideBottomNavigationBar) {
             AccountsHelper.fillAccountSelectorMenu(io, currentAccount, getParentActivity(), resourceProvider, true);
         }
 
@@ -14226,7 +14226,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             iBlur3PositionActionBar.set(0, -additionalList, fragmentView.getMeasuredWidth(), lerp(actionBarHeight, actionBarHeightSearch, animatorSearchVisible.getFloatValue()) + additionalList );
 
             boolean hasBottomBlur = false;
-            if (hasMainTabs && !NekoConfig.hideBottomNavigationBar) {
+            if (hasMainTabs && !UsefulConfig.hideBottomNavigationBar) {
                 iBlur3PositionMainTabs.set(0, mainTabTop, fragmentView.getMeasuredWidth(), mainTabBottom);
                 iBlur3PositionMainTabs.inset(0, LiteMode.isEnabled(LiteMode.FLAG_LIQUID_GLASS) ? 0 : -dp(48));
 
@@ -14330,7 +14330,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             return 0;
         }
         float height = dp(FILTER_TABS_HEIGHT + 7) + filterTabsView.getUnreadOnlyBannerHeight();
-        if (!floatingButton && NekoConfig.hideBottomNavigationBar) {
+        if (!floatingButton && UsefulConfig.hideBottomNavigationBar) {
             height += dp(7);
         }
         height *= filterTabsView.getAlpha();
@@ -14344,14 +14344,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         float bottom = navigationBarHeight + additionNavigationBarHeight;
         if (commentView != null && chatInputViewsContainer != null) {
             bottom += lerp(0, dp(9) + chatInputViewsContainer.getInputBubbleHeight() + dp(2), chatInputViewsContainer.getAlpha());
-        } else if (!NekoConfig.hideBottomNavigationBar) {
+        } else if (!UsefulConfig.hideBottomNavigationBar) {
             bottom -= dp(MAIN_TABS_MARGIN);
         }
         filterTabsView.setTranslationY(-bottom);
     }
 
     private boolean bottomFilterTabs() {
-        return NekoConfig.bottomFilterTabs;
+        return UsefulConfig.bottomFilterTabs;
     }
 
     private void drawHeaderShadow(Canvas canvas, int sy) {

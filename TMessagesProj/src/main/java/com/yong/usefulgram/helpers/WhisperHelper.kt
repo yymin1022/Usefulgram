@@ -35,7 +35,7 @@ import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Components.EditTextBoldCursor
 import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.LaunchActivity
-import com.yong.usefulgram.NekoConfig
+import com.yong.usefulgram.UsefulConfig
 import java.io.File
 import java.io.IOException
 import java.nio.ByteBuffer
@@ -70,9 +70,9 @@ object WhisperHelper {
 
     @JvmStatic
     fun useWorkersAi(account: Int): Boolean {
-        return NekoConfig.transcribeProvider == NekoConfig.TRANSCRIBE_WORKERSAI ||
+        return UsefulConfig.transcribeProvider == UsefulConfig.TRANSCRIBE_WORKERSAI ||
                 (!UserConfig.getInstance(account).isPremium() &&
-                        NekoConfig.transcribeProvider == NekoConfig.TRANSCRIBE_AUTO)
+                        UsefulConfig.transcribeProvider == UsefulConfig.TRANSCRIBE_AUTO)
     }
 
     @JvmStatic
@@ -140,13 +140,13 @@ object WhisperHelper {
             }
 
         val editTextAccountId = createEditText(
-            NekoConfig.cfAccountID,
+            UsefulConfig.cfAccountID,
             R.string.CloudflareAccountID,
             EditorInfo.IME_ACTION_NEXT
         ).apply { requestFocus() }
 
         val editTextApiToken = createEditText(
-            NekoConfig.cfApiToken,
+            UsefulConfig.cfApiToken,
             R.string.CloudflareAPIToken,
             EditorInfo.IME_ACTION_DONE
         )
@@ -190,8 +190,8 @@ object WhisperHelper {
                 BotWebViewVibrationEffect.APP_ERROR.vibrate()
                 return@setOnClickListener
             }
-            NekoConfig.setCfAccountID(accountId)
-            NekoConfig.setCfApiToken(apiToken)
+            UsefulConfig.setCfAccountID(accountId)
+            UsefulConfig.setCfApiToken(apiToken)
             dialog.dismiss()
         }
     }
@@ -260,8 +260,8 @@ object WhisperHelper {
                 val audio: ByteArray = audioPath.readBytes()
                 val payload = WhisperRequest(Base64.encodeToString(audio, Base64.NO_WRAP), true)
                 val request = Request.Builder()
-                    .url("https://api.cloudflare.com/client/v4/accounts/" + NekoConfig.cfAccountID + "/ai/run/@cf/openai/whisper-large-v3-turbo")
-                    .header("Authorization", "Bearer " + NekoConfig.cfApiToken)
+                    .url("https://api.cloudflare.com/client/v4/accounts/" + UsefulConfig.cfAccountID + "/ai/run/@cf/openai/whisper-large-v3-turbo")
+                    .header("Authorization", "Bearer " + UsefulConfig.cfApiToken)
                     .post(
                         defaultJson.encodeToString(payload)
                             .toRequestBody("application/json".toMediaType())

@@ -48,7 +48,7 @@ import java.util.stream.Collectors;
 
 import com.yong.usefulgram.helpers.remote.ConfigHelper;
 
-public class NekoDonateActivity extends BaseUsefulSettingsActivity implements PurchasesUpdatedListener {
+public class UsefulDonateActivity extends BaseUsefulSettingsActivity implements PurchasesUpdatedListener {
     private static final List<String> SKUS = Arrays.asList("donate001", "donate002", "donate005", "donate010", "donate020", "donate050", "donate100");
 
     private final int sendGramsRow = rowId++;

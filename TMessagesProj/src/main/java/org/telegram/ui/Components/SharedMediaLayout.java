@@ -185,7 +185,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Objects;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.forward.ForwardContext;
 import com.yong.usefulgram.forward.ForwardDrawable;
 import com.yong.usefulgram.forward.ForwardItem;
@@ -2038,7 +2038,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 forwardItem = createActionModeItem(context, forward, R.drawable.msg_forward, getString(R.string.Forward));
                 forwardItem.setDelegate(id -> onActionBarItemClick(forwardItem, id));
 
-                if (NekoConfig.showNoQuoteForward) {
+                if (UsefulConfig.showNoQuoteForward) {
                     forwardNoQuoteItem = createActionModeItem(context, forward_noquote, R.drawable.msg_forward, getString(R.string.NoQuoteForward));
                     forwardNoQuoteItem.setIcon(new ForwardDrawable(ForwardItem.ID_FORWARD_NOQUOTE, false));
                 }
@@ -5269,7 +5269,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             }
             ForwardItem.setLastForwardOption(id);
             setForwardParams(id == forward_noquote, id == forward_nocaption);
-            if (NekoConfig.quickForward) {
+            if (UsefulConfig.quickForward) {
                 openShareAlert(profileActivity, null, () -> {
                     for (int a = 1; a >= 0; a--) {
                         selectedFiles[a].clear();

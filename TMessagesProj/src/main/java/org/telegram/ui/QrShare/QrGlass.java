@@ -17,7 +17,7 @@ import android.graphics.SweepGradient;
 
 import java.util.HashMap;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 
 /**
  * The parts of the QR glass shared by every view that draws it (the QR screen, the scanner, the emoji islands): the top
@@ -102,7 +102,7 @@ public final class QrGlass {
      * there, the crescents are tinted per scene): the caller draws it itself.
      */
     public static boolean drawRim(Canvas c, RectF r, float radius, int grp, float alpha) {
-        if (!NekoConfig.strokeOnViews) return true;
+        if (!UsefulConfig.strokeOnViews) return true;
         if (!QrRender.hasNodes()) return false;
         if (alpha <= 0.004f) return true;
         ensureRims();

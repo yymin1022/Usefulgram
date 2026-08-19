@@ -76,7 +76,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 
 public class MessageHelper extends BaseController {
 
@@ -766,7 +766,7 @@ public class MessageHelper extends BaseController {
     }
 
     public static boolean canUseLocalCustomEmojis(int account) {
-        return NekoConfig.localCustomEmoji && !UserConfig.getInstance(account).isPremium();
+        return UsefulConfig.localCustomEmoji && !UserConfig.getInstance(account).isPremium();
     }
 
     public ArrayList<TLRPC.MessageEntity> replaceCustomEmojis(long dialogId, ArrayList<TLRPC.MessageEntity> entities) {

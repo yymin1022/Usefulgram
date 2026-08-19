@@ -125,7 +125,7 @@ import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 
 public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFragmentDelegate, NotificationCenter.NotificationCenterDelegate, WindowAnimatedInsetsProvider.Listener {
 
@@ -418,7 +418,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
         if (LaunchActivity.instance != null) {
             LaunchActivity.instance.getRootAnimatedInsetsListener().subscribeToWindowInsetsAnimation(this);
         }
-        var noForYou = NekoConfig.hideNewsForYou;
+        var noForYou = UsefulConfig.hideNewsForYou;
         pager = new ViewPagerFixed(context) {
             @Override public void onTabAnimationUpdate(boolean manual) {
                 super.onTabAnimationUpdate(manual);
@@ -1408,7 +1408,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
     }
 
     private void updateInterestsButton(boolean animated) {
-        boolean visible = !NekoConfig.hideNewsForYou && isInterestsButtonVisible();
+        boolean visible = !UsefulConfig.hideNewsForYou && isInterestsButtonVisible();
         if (saveInterestsPill != null) {
             boolean stateChanged = saveInterestsPillVisible == null || saveInterestsPillVisible != visible;
             if (stateChanged || !animated && saveInterestsPill.getVisibility() != (visible ? View.VISIBLE : View.GONE)) {

@@ -39,8 +39,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 
-import com.yong.usefulgram.NekoConfig;
-import com.yong.usefulgram.location.NekoLocationSource;
+import com.yong.usefulgram.UsefulConfig;
+import com.yong.usefulgram.location.UsefulLocationSource;
 
 @SuppressLint("MissingPermission")
 public class LocationController extends BaseController implements NotificationCenter.NotificationCenterDelegate, ILocationServiceProvider.IAPIConnectionCallbacks, ILocationServiceProvider.IAPIOnConnectionFailedListener {
@@ -535,8 +535,8 @@ public class LocationController extends BaseController implements NotificationCe
         if (location != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1 && (SystemClock.elapsedRealtimeNanos() - location.getElapsedRealtimeNanos()) / 1000000000 > 60 * 5) {
             return;
         }
-        if (NekoConfig.mapDriftingFix && location != null) {
-            NekoLocationSource.transform(location);
+        if (UsefulConfig.mapDriftingFix && location != null) {
+            UsefulLocationSource.transform(location);
         }
         lastKnownLocation = location;
         if (lastKnownLocation != null) {

@@ -230,7 +230,7 @@ import java.util.Locale;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.helpers.ImeHelper;
 import com.yong.usefulgram.helpers.MessageHelper;
 
@@ -1152,7 +1152,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                         return;
                     }
                 }
-                if (NekoConfig.cameraInVideoMessages == NekoConfig.CAMERA_ASK) {
+                if (UsefulConfig.cameraInVideoMessages == UsefulConfig.CAMERA_ASK) {
                     ItemOptions.makeOptions(parentFragment, audioVideoButtonContainer)
                             .add(R.drawable.msg_openprofile, LocaleController.getString(R.string.FrontCamera), () -> openCamera(true))
                             .add(R.drawable.msg_background, LocaleController.getString(R.string.RearCamera), () -> openCamera(false))
@@ -1166,9 +1166,9 @@ public class ChatActivityEnterView extends FrameLayout implements
                     }
                     return;
                 }
-                delegate.setFrontface(NekoConfig.cameraInVideoMessages != NekoConfig.CAMERA_REAR);
+                delegate.setFrontface(UsefulConfig.cameraInVideoMessages != UsefulConfig.CAMERA_REAR);
                 delegate.needStartRecordVideo(0, true, 0, 0, 0, 0, 0);
-                if (!recordingAudioVideo && NekoConfig.cameraInVideoMessages != NekoConfig.CAMERA_ASK) {
+                if (!recordingAudioVideo && UsefulConfig.cameraInVideoMessages != UsefulConfig.CAMERA_ASK) {
                     recordingAudioVideo = true;
                     updateRecordInterface(RECORD_STATE_ENTER, true);
                     if (recordCircle != null) {
@@ -4479,9 +4479,9 @@ public class ChatActivityEnterView extends FrameLayout implements
                                     });
                                     return true;
                                 }
-                                delegate.needStartRecordVideo(NekoConfig.confirmAVMessage ? 3 : 1, true, 0, 0, voiceOnce ? 0x7FFFFFFF : 0, effectId, 0);
+                                delegate.needStartRecordVideo(UsefulConfig.confirmAVMessage ? 3 : 1, true, 0, 0, voiceOnce ? 0x7FFFFFFF : 0, effectId, 0);
                                 sendButton.setEffect(effectId = 0);
-                            } else if (NekoConfig.confirmAVMessage) {
+                            } else if (UsefulConfig.confirmAVMessage) {
                                 MediaController.getInstance().stopRecording(2, true, 0, voiceOnce, 0);
                             } else {
                                 if (recordingAudioVideo && isInScheduleMode()) {
@@ -4511,7 +4511,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                                 MediaController.getInstance().stopRecording(isInScheduleMode() ? 3 : 1, true, 0, voiceOnce, 0);
                                 delegate.needStartRecordAudio(0);
                             }
-                            if (!NekoConfig.confirmAVMessage) {
+                            if (!UsefulConfig.confirmAVMessage) {
                                 recordingAudioVideo = false;
                                 messageTransitionIsRunning = false;
                                 AndroidUtilities.runOnUIThread(moveToSendStateRunnable = () -> {
@@ -4630,7 +4630,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                                     });
                                     return true;
                                 }
-                                delegate.needStartRecordVideo(NekoConfig.confirmAVMessage ? 3 : 1, true, 0, 0, voiceOnce ? 0x7FFFFFFF : 0, effectId, 0);
+                                delegate.needStartRecordVideo(UsefulConfig.confirmAVMessage ? 3 : 1, true, 0, 0, voiceOnce ? 0x7FFFFFFF : 0, effectId, 0);
                                 sendButton.setEffect(effectId = 0);
                             } else if (dictHoldMode) {
                                 // [DICT-VOICE] lifted: listening stops, the text stays in the field (Enhance, the bin)
@@ -4653,13 +4653,13 @@ public class ChatActivityEnterView extends FrameLayout implements
                                     });
                                     return true;
                                 }
-                                if (!NekoConfig.confirmAVMessage && recordingAudioVideo && isInScheduleMode()) {
+                                if (!UsefulConfig.confirmAVMessage && recordingAudioVideo && isInScheduleMode()) {
                                     AlertsCreator.createScheduleDatePickerDialog(parentActivity, parentFragment.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> MediaController.getInstance().stopRecording(1, notify, scheduleDate, false, 0), () -> MediaController.getInstance().stopRecording(0, false, 0, false, 0), resourcesProvider);
                                 }
                                 delegate.needStartRecordAudio(0);
-                                MediaController.getInstance().stopRecording(NekoConfig.confirmAVMessage ? 2 : isInScheduleMode() ? 3 : 1, true, 0, voiceOnce, 0);
+                                MediaController.getInstance().stopRecording(UsefulConfig.confirmAVMessage ? 2 : isInScheduleMode() ? 3 : 1, true, 0, voiceOnce, 0);
                             }
-                            if (!NekoConfig.confirmAVMessage) {
+                            if (!UsefulConfig.confirmAVMessage) {
                                 recordingAudioVideo = false;
                                 messageTransitionIsRunning = false;
                                 AndroidUtilities.runOnUIThread(moveToSendStateRunnable = () -> {

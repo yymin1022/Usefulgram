@@ -19,7 +19,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.UsefulConfig;
 import com.yong.usefulgram.helpers.VoiceEnhancementsHelper;
 
 final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTimingListener {
@@ -144,7 +144,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
         if (!prepared) throw new IllegalStateException("Recorder is not prepared");
         try {
             audioCodec.start();
-            if (NekoConfig.voiceEnhancements) {
+            if (UsefulConfig.voiceEnhancements) {
                 VoiceEnhancementsHelper.initVoiceEnhancements(audioRecord.getAudioSessionId());
             }
             audioRecord.startRecording();
@@ -782,7 +782,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
         audioReadyListener = null;
         videoReadyListener = null;
         if (audioRecord != null) { audioRecord.release(); audioRecord = null; }
-        if (NekoConfig.voiceEnhancements) {
+        if (UsefulConfig.voiceEnhancements) {
             VoiceEnhancementsHelper.releaseVoiceEnhancements();
         }
         if (videoInputSurface != null) { videoInputSurface.release(); videoInputSurface = null; }

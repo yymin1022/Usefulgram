@@ -198,21 +198,21 @@ public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
         }
         var id = item.id;
         if (id == chatRow) {
-            presentFragment(new NekoChatSettingsActivity());
+            presentFragment(new UsefulChatSettingsActivity());
         } else if (id == generalRow) {
-            presentFragment(new NekoGeneralSettingsActivity());
+            presentFragment(new UsefulGeneralSettingsActivity());
         } else if (id == appearanceRow) {
-            presentFragment(new NekoAppearanceSettingsActivity());
+            presentFragment(new UsefulAppearanceSettingsActivity());
         } else if (id == passcodeRow) {
-            presentFragment(new NekoPasscodeSettingsActivity());
+            presentFragment(new UsefulPasscodeSettingsActivity());
         } else if (id == experimentRow) {
-            presentFragment(new NekoExperimentalSettingsActivity());
+            presentFragment(new UsefulExperimentalSettingsActivity());
         } else if (id == accessibilityRow) {
             presentFragment(new AccessibilitySettingsActivity());
         } else if (id == channelRow) {
             getMessagesController().openByUserName(LocaleController.getString(R.string.OfficialChannelUsername), this, 1);
         } else if (id == donateRow) {
-            presentFragment(new NekoDonateActivity());
+            presentFragment(new UsefulDonateActivity());
         } else if (id == translationRow) {
             Browser.openUrl(getParentActivity(), "https://neko.crowdin.com/nekogram");
         } else if (id == websiteRow) {
@@ -257,13 +257,13 @@ public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
 
     private static BaseUsefulSettingsActivity createFragment(int icon) {
         if (icon == R.drawable.msg_media) {
-            return new NekoGeneralSettingsActivity();
+            return new UsefulGeneralSettingsActivity();
         } else if (icon == R.drawable.msg_theme) {
-            return new NekoAppearanceSettingsActivity();
+            return new UsefulAppearanceSettingsActivity();
         } else if (icon == R.drawable.msg_discussion) {
-            return new NekoChatSettingsActivity();
+            return new UsefulChatSettingsActivity();
         } else if (icon == R.drawable.msg_fave) {
-            return new NekoExperimentalSettingsActivity();
+            return new UsefulExperimentalSettingsActivity();
         }
         return new UsefulSettingsActivity();
     }
@@ -301,7 +301,7 @@ public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
             searchResultList.add(new SearchResult(10000 + i, fragmentTitle, icon, () -> presentFragment(fragment)));
         }
         searchResultList.add(new SearchResult(8000, LocaleController.getString(R.string.EmojiUseDefault), null, LocaleController.getString(R.string.Chat), LocaleController.getString(R.string.EmojiSets), R.drawable.msg_theme, () -> {
-            var fragment = new NekoEmojiSettingsActivity();
+            var fragment = new UsefulEmojiSettingsActivity();
             presentFragment(fragment);
             fragment.scrollToRow("useSystemEmoji", null);
         }));
@@ -310,7 +310,7 @@ public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
         searchResultList.add(new SearchResult(20001, LocaleController.getString(R.string.OfficialSite), "nekogram.app", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://nekogram.app")));
         searchResultList.add(new SearchResult(20002, LocaleController.getString(R.string.ViewSourceCode), "GitHub", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://github.com/Nekogram/Nekogram")));
         searchResultList.add(new SearchResult(20003, LocaleController.getString(R.string.Translation), LocaleController.getString(R.string.TranslationAbout), R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://neko.crowdin.com/nekogram")));
-        searchResultList.add(new SearchResult(20004, LocaleController.getString(R.string.Donate), LocaleController.getString(R.string.DonateAbout), R.drawable.msg2_help, () -> presentFragment(new NekoDonateActivity())));
+        searchResultList.add(new SearchResult(20004, LocaleController.getString(R.string.Donate), LocaleController.getString(R.string.DonateAbout), R.drawable.msg2_help, () -> presentFragment(new UsefulDonateActivity())));
 
         return searchResultList;
     }
