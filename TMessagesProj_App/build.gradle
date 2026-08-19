@@ -78,7 +78,10 @@ android {
 
         multiDexEnabled true
 
-        manifestPlaceholders = [MAPS_API_KEY: localProperties.get("mapsApiKey")]
+        manifestPlaceholders = [
+            MAPS_API_KEY: localProperties.get("mapsApiKey") ?: "",
+            GOOGLE_MAP_API_KEY: localProperties.get("mapsApiKey") ?: ""
+        ]
     }
 
     splits.abi {
