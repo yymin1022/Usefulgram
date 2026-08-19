@@ -127,7 +127,6 @@ public class NekoConfig {
     public static boolean showNoQuoteForward = false;
     public static boolean showOpenIn = false;
     public static boolean showOriginal = true;
-    public static boolean showPrPr = false;
     public static boolean showQrCode = false;
     public static boolean showRepeat = true;
     public static boolean showReport = false;
@@ -234,7 +233,6 @@ public class NekoConfig {
             showNoQuoteForward = preferences.getBoolean("showNoQuoteForward", false);
             showOpenIn = preferences.getBoolean("showOpenIn", false);
             showOriginal = preferences.getBoolean("showOriginal", true);
-            showPrPr = preferences.getBoolean("showPrPr", false);
             showQrCode = preferences.getBoolean("showQrCode", false);
             showRepeat = preferences.getBoolean("showRepeat", true);
             showReport = preferences.getBoolean("showReport", false);
@@ -447,9 +445,6 @@ public class NekoConfig {
         }
         if (preferences.contains("showOriginal")) {
             object.addProperty("showOriginal", preferences.getBoolean("showOriginal", true));
-        }
-        if (preferences.contains("showPrPr")) {
-            object.addProperty("showPrPr", preferences.getBoolean("showPrPr", false));
         }
         if (preferences.contains("showQrCode")) {
             object.addProperty("showQrCode", preferences.getBoolean("showQrCode", false));
@@ -707,9 +702,6 @@ public class NekoConfig {
         }
         if (object.has("showOriginal")) {
             editor.putBoolean("showOriginal", object.get("showOriginal").getAsBoolean());
-        }
-        if (object.has("showPrPr")) {
-            editor.putBoolean("showPrPr", object.get("showPrPr").getAsBoolean());
         }
         if (object.has("showQrCode")) {
             editor.putBoolean("showQrCode", object.get("showQrCode").getAsBoolean());
@@ -1083,10 +1075,7 @@ public class NekoConfig {
         preferences.edit().putBoolean("showOriginal", showOriginal).apply();
     }
 
-    public static void toggleShowPrPr() {
         showPrPr = !showPrPr;
-        preferences.edit().putBoolean("showPrPr", showPrPr).apply();
-    }
 
     public static void toggleShowQrCode() {
         showQrCode = !showQrCode;
