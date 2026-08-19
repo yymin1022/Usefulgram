@@ -165,7 +165,7 @@ public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
         }
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asButton(websiteRow, R.drawable.msg_language, LocaleController.getString(R.string.OfficialSite), "nekogram.app").slug("website"));
+        items.add(UItem.asButton(websiteRow, R.drawable.msg_language, LocaleController.getString(R.string.OfficialSite), "usefulgram.pages.dev").slug("website"));
         items.add(UItem.asButton(sourceCodeRow, R.drawable.msg_link, LocaleController.getString(R.string.ViewSourceCode), "GitHub").slug("sourceCode"));
         items.add(UItem.asShadow(null));
     }
@@ -192,9 +192,9 @@ public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
         } else if (id == accessibilityRow) {
             presentFragment(new AccessibilitySettingsActivity());
         } else if (id == websiteRow) {
-            Browser.openUrl(getParentActivity(), "https://nekogram.app");
+            Browser.openUrl(getParentActivity(), "https://usefulgram.pages.dev");
         } else if (id == sourceCodeRow) {
-            Browser.openUrl(getParentActivity(), "https://github.com/Nekogram/Nekogram");
+            Browser.openUrl(getParentActivity(), "https://github.com/yymin1022/Usefulgram-Neko");
         }
     }
 
@@ -261,8 +261,8 @@ public class UsefulSettingsActivity extends BaseUsefulSettingsActivity {
             fragment.scrollToRow("useSystemEmoji", null);
         }));
 
-        searchResultList.add(new SearchResult(20001, LocaleController.getString(R.string.OfficialSite), "nekogram.app", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://nekogram.app")));
-        searchResultList.add(new SearchResult(20002, LocaleController.getString(R.string.ViewSourceCode), "GitHub", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://github.com/Nekogram/Nekogram")));
+        searchResultList.add(new SearchResult(20001, LocaleController.getString(R.string.OfficialSite), "usefulgram.pages.dev", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://usefulgram.pages.dev")));
+        searchResultList.add(new SearchResult(20002, LocaleController.getString(R.string.ViewSourceCode), "GitHub", R.drawable.msg2_help, () -> Browser.openUrl(getParentActivity(), "https://github.com/yymin1022/Usefulgram-Neko")));
 
         return searchResultList;
     }
