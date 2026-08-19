@@ -135,7 +135,7 @@ public class UsefulChatSettingsActivity extends BaseUsefulSettingsActivity {
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.Markdown)));
         items.add(UItem.asCheck(markdownEnableRow, LocaleController.getString(R.string.MarkdownEnableByDefault)).slug("markdownEnable").setChecked(!UsefulConfig.disableMarkdownByDefault));
-        items.add(TextSettingsCellFactory.of(markdownParserRow, LocaleController.getString(R.string.MarkdownParser), UsefulConfig.newMarkdownParser ? "Nekogram" : "Telegram").slug("markdownParser"));
+        items.add(TextSettingsCellFactory.of(markdownParserRow, LocaleController.getString(R.string.MarkdownParser), UsefulConfig.newMarkdownParser ? "Usefulgram" : "Telegram").slug("markdownParser"));
         if (UsefulConfig.newMarkdownParser) {
             items.add(UItem.asCheck(markdownParseLinksRow, LocaleController.getString(R.string.MarkdownParseLinks)).slug("markdownParseLinks").setChecked(UsefulConfig.markdownParseLinks));
         }
@@ -383,7 +383,7 @@ public class UsefulChatSettingsActivity extends BaseUsefulSettingsActivity {
             updateStickerCell();
         } else if (id == markdownParserRow) {
             ArrayList<String> arrayList = new ArrayList<>();
-            arrayList.add("Nekogram");
+            arrayList.add("Usefulgram");
             arrayList.add("Telegram");
             boolean oldParser = UsefulConfig.newMarkdownParser;
             showPopup(arrayList, UsefulConfig.newMarkdownParser ? 0 : 1, item, view, i -> {
