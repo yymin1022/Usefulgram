@@ -150,9 +150,9 @@ import java.util.Set;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 
-import tw.nekomimi.nekogram.helpers.PasscodeHelper;
-import tw.nekomimi.nekogram.session.SessionQr;
-import tw.nekomimi.nekogram.settings.NekoSettingsActivity;
+import com.yong.usefulgram.helpers.PasscodeHelper;
+import com.yong.usefulgram.session.SessionQr;
+import com.yong.usefulgram.settings.NekoSettingsActivity;
 
 import java.util.HashSet;
 

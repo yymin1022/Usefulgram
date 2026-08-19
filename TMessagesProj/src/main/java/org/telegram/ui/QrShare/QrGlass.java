@@ -17,7 +17,7 @@ import android.graphics.SweepGradient;
 
 import java.util.HashMap;
 
-import tw.nekomimi.nekogram.NekoConfig;
+import com.yong.usefulgram.NekoConfig;
 
 /**
  * The parts of the QR glass shared by every view that draws it (the QR screen, the scanner, the emoji islands): the top

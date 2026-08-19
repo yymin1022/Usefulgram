@@ -41,7 +41,7 @@ import org.telegram.ui.Components.voip.CellFlickerDrawable;
 
 import java.util.Locale;
 
-import tw.nekomimi.nekogram.helpers.remote.UpdateHelper;
+import com.yong.usefulgram.helpers.remote.UpdateHelper;
 
 public class BlockingUpdateView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 

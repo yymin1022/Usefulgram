@@ -84,8 +84,8 @@ import org.telegram.utils.glass.GlassEngine;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-import tw.nekomimi.nekogram.helpers.MessageHelper;
-import tw.nekomimi.nekogram.helpers.UserHelper;
+import com.yong.usefulgram.helpers.MessageHelper;
+import com.yong.usefulgram.helpers.UserHelper;
 
 public abstract class BaseFragment {
 

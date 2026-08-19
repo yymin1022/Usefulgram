@@ -165,12 +165,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import tw.nekomimi.nekogram.NekoConfig;
+import com.yong.usefulgram.NekoConfig;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.BitwiseUtils;
-import tw.nekomimi.nekogram.helpers.MessageHelper;
+import com.yong.usefulgram.helpers.MessageHelper;
 
 @SuppressLint("ViewConstructor")
 public class EmojiView extends FrameLayout implements

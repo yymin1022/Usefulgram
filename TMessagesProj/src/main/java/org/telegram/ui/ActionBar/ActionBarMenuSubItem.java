@@ -32,7 +32,7 @@ import org.telegram.ui.Components.RLottieImageView;
 
 import java.util.HashSet;
 
-import tw.nekomimi.nekogram.AlphaTextViewSwitcher;
+import com.yong.usefulgram.AlphaTextViewSwitcher;
 
 public class ActionBarMenuSubItem extends FrameLayout implements Theme.Colorable {
 

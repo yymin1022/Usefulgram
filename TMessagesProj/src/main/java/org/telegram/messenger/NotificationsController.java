@@ -101,9 +101,9 @@ import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.function.Consumer;
 
-import tw.nekomimi.nekogram.NekoConfig;
-import tw.nekomimi.nekogram.helpers.MessageFilterHelper;
-import tw.nekomimi.nekogram.helpers.PasscodeHelper;
+import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.helpers.MessageFilterHelper;
+import com.yong.usefulgram.helpers.PasscodeHelper;
 
 public class NotificationsController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 

@@ -2,7 +2,7 @@ package com.yong.usefulgram;
 
 import org.telegram.messenger.BuildConfig;
 
-import tw.nekomimi.nekogram.helpers.UserHelper;
+import com.yong.usefulgram.helpers.UserHelper;
 
 public class Extra {
 

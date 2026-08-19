@@ -6,8 +6,8 @@ plugins {
 gradlePlugin {
     plugins {
         register("tlReaders") {
-            id = "tw.nekomimi.nekogram.tl-readers"
-            implementationClass = "tw.nekomimi.nekogram.tlv.GenerateTlReadersPlugin"
+            id = "com.yong.usefulgram.tl-readers"
+            implementationClass = "com.yong.usefulgram.tlv.GenerateTlReadersPlugin"
         }
         register("telegramBuildPlugin") {
             id = "org.telegram.build-plugin"

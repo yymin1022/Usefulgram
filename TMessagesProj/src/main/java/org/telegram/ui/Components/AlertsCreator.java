@@ -177,7 +177,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import com.yong.usefulgram.Extra;
-import tw.nekomimi.nekogram.helpers.PasscodeHelper;
+import com.yong.usefulgram.helpers.PasscodeHelper;
 
 public class AlertsCreator {
 

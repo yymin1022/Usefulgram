@@ -170,9 +170,9 @@ import java.util.HashSet;
 
 import me.vkryl.core.BitwiseUtils;
 
-import tw.nekomimi.nekogram.MessageDetailsActivity;
-import tw.nekomimi.nekogram.NekoConfig;
-import tw.nekomimi.nekogram.tlv.TlViewer;
+import com.yong.usefulgram.MessageDetailsActivity;
+import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.tlv.TlViewer;
 
 public class ChannelAdminLogActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

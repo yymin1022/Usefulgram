@@ -48,7 +48,7 @@ import org.telegram.ui.ProfileActivity;
 import java.util.ArrayList;
 import java.util.Calendar;
 
-import tw.nekomimi.nekogram.helpers.RegDateHelper;
+import com.yong.usefulgram.helpers.RegDateHelper;
 
 public class UserInfoCell extends View implements NotificationCenter.NotificationCenterDelegate {
 

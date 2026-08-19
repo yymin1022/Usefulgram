@@ -20,7 +20,7 @@ import androidx.annotation.NonNull;
 
 import org.telegram.ui.Components.blur3.utils.NinePatchBuilder;
 
-import tw.nekomimi.nekogram.NekoConfig;
+import com.yong.usefulgram.NekoConfig;
 
 /**
  * Draws a {@link GlassRim} around a rounded rect. Each layer (the top crescent, the bottom one, the ring) is a white mask

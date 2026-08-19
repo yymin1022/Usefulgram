@@ -29,7 +29,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.FileLog;
 import java.util.HashSet;
 
-import tw.nekomimi.nekogram.NekoConfig;
+import com.yong.usefulgram.NekoConfig;
 
 public abstract class ViewPagerActivity extends BaseFragment {
     protected final SparseArray<FragmentState> fragmentsArr = new SparseArray<>();

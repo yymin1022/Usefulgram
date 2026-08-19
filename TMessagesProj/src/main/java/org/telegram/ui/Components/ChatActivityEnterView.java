@@ -230,9 +230,9 @@ import java.util.Locale;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
-import tw.nekomimi.nekogram.NekoConfig;
-import tw.nekomimi.nekogram.helpers.ImeHelper;
-import tw.nekomimi.nekogram.helpers.MessageHelper;
+import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.helpers.ImeHelper;
+import com.yong.usefulgram.helpers.MessageHelper;
 
 public class ChatActivityEnterView extends FrameLayout implements
     NotificationCenter.NotificationCenterDelegate,

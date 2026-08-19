@@ -72,9 +72,9 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import tw.nekomimi.nekogram.helpers.SettingsHelper;
-import tw.nekomimi.nekogram.helpers.UserHelper;
-import tw.nekomimi.nekogram.settings.NekoLanguagesSelectActivity;
+import com.yong.usefulgram.helpers.SettingsHelper;
+import com.yong.usefulgram.helpers.UserHelper;
+import com.yong.usefulgram.settings.NekoLanguagesSelectActivity;
 
 public class LinkManager {
 

@@ -51,8 +51,8 @@ import java.io.File;
 import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 
-import tw.nekomimi.nekogram.helpers.AnalyticsHelper;
-import tw.nekomimi.nekogram.helpers.CronetHelper;
+import com.yong.usefulgram.helpers.AnalyticsHelper;
+import com.yong.usefulgram.helpers.CronetHelper;
 
 public class ApplicationLoader extends Application {
 

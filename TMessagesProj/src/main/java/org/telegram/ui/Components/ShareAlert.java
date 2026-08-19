@@ -137,8 +137,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
-import tw.nekomimi.nekogram.forward.ForwardContext;
-import tw.nekomimi.nekogram.forward.SendItemOptions;
+import com.yong.usefulgram.forward.ForwardContext;
+import com.yong.usefulgram.forward.SendItemOptions;
 
 import me.vkryl.core.BitwiseUtils;
 

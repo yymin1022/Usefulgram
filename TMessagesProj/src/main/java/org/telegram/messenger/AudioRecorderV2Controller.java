@@ -14,7 +14,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.HashSet;
 
-import tw.nekomimi.nekogram.NekoConfig;
+import com.yong.usefulgram.NekoConfig;
 
 /** Bridges the standalone recorder to Telegram's existing voice-recording lifecycle. */
 final class AudioRecorderV2Controller {

@@ -6,7 +6,7 @@ plugins {
     id 'com.android.library'
     id 'org.jetbrains.kotlin.plugin.serialization'
     id 'org.telegram.build-plugin'
-    id 'tw.nekomimi.nekogram.tl-readers'
+    id 'com.yong.usefulgram.tl-readers'
     id 'idea'
 }
 

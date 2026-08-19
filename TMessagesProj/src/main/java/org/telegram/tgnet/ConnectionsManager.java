@@ -49,8 +49,8 @@ import org.telegram.utils.proxy.ProxySettings;
 import org.telegram.ui.Components.VideoPlayer;
 import org.telegram.ui.LoginActivity;
 
-import tw.nekomimi.nekogram.ErrorDatabase;
-import tw.nekomimi.nekogram.NekoConfig;
+import com.yong.usefulgram.ErrorDatabase;
+import com.yong.usefulgram.NekoConfig;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;

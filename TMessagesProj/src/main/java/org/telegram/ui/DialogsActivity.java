@@ -282,17 +282,17 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
-import tw.nekomimi.nekogram.BackButtonMenuRecent;
-import tw.nekomimi.nekogram.folder.FolderIconHelper;
-import tw.nekomimi.nekogram.forward.ForwardContext;
-import tw.nekomimi.nekogram.NekoConfig;
-import tw.nekomimi.nekogram.forward.SendItemOptions;
-import tw.nekomimi.nekogram.helpers.AccountsHelper;
-import tw.nekomimi.nekogram.helpers.PasscodeHelper;
+import com.yong.usefulgram.BackButtonMenuRecent;
+import com.yong.usefulgram.folder.FolderIconHelper;
+import com.yong.usefulgram.forward.ForwardContext;
+import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.forward.SendItemOptions;
+import com.yong.usefulgram.helpers.AccountsHelper;
+import com.yong.usefulgram.helpers.PasscodeHelper;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
-import tw.nekomimi.nekogram.helpers.TypefaceHelper;
-import tw.nekomimi.nekogram.helpers.remote.ConfigHelper;
+import com.yong.usefulgram.helpers.TypefaceHelper;
+import com.yong.usefulgram.helpers.remote.ConfigHelper;
 import me.vkryl.android.util.ClickHelper;
 import me.vkryl.core.BitwiseUtils;
 

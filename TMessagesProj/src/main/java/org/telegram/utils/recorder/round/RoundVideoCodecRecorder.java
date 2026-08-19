@@ -19,8 +19,8 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import tw.nekomimi.nekogram.NekoConfig;
-import tw.nekomimi.nekogram.helpers.VoiceEnhancementsHelper;
+import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.helpers.VoiceEnhancementsHelper;
 
 final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTimingListener {
     interface ErrorListener {

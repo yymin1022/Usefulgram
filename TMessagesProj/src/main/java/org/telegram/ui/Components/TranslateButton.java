@@ -58,9 +58,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.HashSet;
 
-import tw.nekomimi.nekogram.NekoConfig;
-import tw.nekomimi.nekogram.settings.NekoLanguagesSelectActivity;
-import tw.nekomimi.nekogram.translator.Translator;
+import com.yong.usefulgram.NekoConfig;
+import com.yong.usefulgram.settings.NekoLanguagesSelectActivity;
+import com.yong.usefulgram.translator.Translator;
 
 public class TranslateButton extends FrameLayout implements Theme.Colorable {
 

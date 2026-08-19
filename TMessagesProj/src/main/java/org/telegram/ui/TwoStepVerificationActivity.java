@@ -79,7 +79,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Locale;
 
-import tw.nekomimi.nekogram.EditTextAutoFill;
+import com.yong.usefulgram.EditTextAutoFill;
 
 public class TwoStepVerificationActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
