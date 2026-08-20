@@ -47,9 +47,13 @@ public class BuildVars {
     public static boolean SUPPORTS_FPNV = false;
 
     static {
-        APP_ID = Extra.APP_ID;
-        APP_HASH = Extra.APP_HASH;
-        PLAYSTORE_APP_URL = "https://nekogram.app/download";
+        if (Extra.APP_ID != 0) {
+            APP_ID = Extra.APP_ID;
+        }
+        if (Extra.APP_HASH != null && !"null".equals(Extra.APP_HASH) && !Extra.APP_HASH.isEmpty()) {
+            APP_HASH = Extra.APP_HASH;
+        }
+        PLAYSTORE_APP_URL = "https://usefulgram.pages.dev";
         if (ApplicationLoader.applicationContext != null) {
             SharedPreferences sharedPreferences = ApplicationLoader.applicationContext.getSharedPreferences("systemConfig", Context.MODE_PRIVATE);
             LOGS_ENABLED = DEBUG_VERSION || sharedPreferences.getBoolean("logsEnabled", DEBUG_VERSION);
