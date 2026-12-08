@@ -510,7 +510,7 @@ public class SessionCell extends FrameLayout {
         final TLRPC.TL_authorization auth = new TLRPC.TL_authorization();
         auth.platform = "android";
         auth.device_model = (android.os.Build.MANUFACTURER + android.os.Build.MODEL);
-        auth.app_name = "Nekogram";
+        auth.app_name = "Usefulgram";
         CombinedDrawable combinedDrawable = createDrawable(42, auth);
         if (placeholderImageView != null) {
             placeholderImageView.setImageDrawable(combinedDrawable);
