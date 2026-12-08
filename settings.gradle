@@ -46,7 +46,7 @@ def media3Dir = file('TMessagesProj_Modules/media')
 
 // The included build looks for the SDK in its own local.properties (git-ignored there).
 // Mirror sdk.dir from ours; without it AGP falls back to ANDROID_HOME, as in the Docker build.
-/*def rootLocalProperties = file('local.properties')
+def rootLocalProperties = file('local.properties')
 if (rootLocalProperties.exists()) {
     def props = new Properties()
     rootLocalProperties.withInputStream { props.load(it) }
@@ -59,6 +59,6 @@ if (rootLocalProperties.exists()) {
             media3LocalProperties.text = content
         }
     }
-}*/
+}
 
 includeMedia3.execute(file('TMessagesProj_Modules/media'))
