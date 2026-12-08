@@ -51,7 +51,7 @@ public class CloudStorageHelper extends AccountInstance {
         var botInfo = Extra.getHelperBot();
         if (botInfo == null) {
             if (callback != null) {
-                callback.run(null, "HELPER_BOT_NOT_CONFIGURED");
+                callback.accept(null, "HELPER_BOT_NOT_CONFIGURED");
             }
             return;
         }
