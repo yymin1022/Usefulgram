@@ -377,7 +377,16 @@ public class ContactsController extends BaseController {
     }
 
     public String getInviteText(int contacts) {
-        return LocaleController.formatString(R.string.InviteTextUseful, "https://nekogram.app/download");
+        String link = inviteLink == null ? "https://telegram.org/dl" : inviteLink;
+        if (contacts <= 1) {
+            return LocaleController.formatString(R.string.InviteText2, link);
+        } else {
+            try {
+                return String.format(LocaleController.getPluralString("InviteTextNum", contacts), contacts, link);
+            } catch (Exception e) {
+                return LocaleController.formatString(R.string.InviteText2, link);
+            }
+        }
     }
 
     public void checkAppAccount() {
